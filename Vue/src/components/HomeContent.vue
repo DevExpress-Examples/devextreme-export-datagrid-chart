@@ -236,7 +236,11 @@ const excelCancelOptions = {
         location="after"
         :options="pdfCancelOptions"
       />
-      <DxForm :form-data="pdfFormData" label-location="top" :col-count="1">
+      <DxForm
+        :form-data="pdfFormData"
+        label-location="top"
+        :col-count="1"
+      >
         <DxItem
           data-field="pageSize"
           :label="PDF_PAGE_SIZE_LABEL"
@@ -272,14 +276,21 @@ const excelCancelOptions = {
         location="after"
         :options="excelCancelOptions"
       />
-      <DxForm :form-data="excelFormData" label-location="top" :col-count="1">
+      <DxForm
+        :form-data="excelFormData"
+        label-location="top"
+        :col-count="1"
+      >
         <DxItem
           data-field="fileName"
           :label="EXCEL_FILE_NAME_LABEL"
           editor-type="dxTextBox"
           :editor-options="EXCEL_FILE_NAME_EDITOR_OPTIONS"
         />
-        <DxGroupItem caption="Chart Image Offset from DataGrid (cells)" :col-count="2">
+        <DxGroupItem
+          caption="Chart Image Offset from DataGrid (cells)"
+          :col-count="2"
+        >
           <DxItem
             data-field="imageCol"
             :label="EXCEL_IMAGE_COL_LABEL"
@@ -303,11 +314,14 @@ const excelCancelOptions = {
       key-expr="ID"
       class="data-grid"
     >
-      <DxColumn data-field="FirstName" />
-      <DxColumn data-field="LastName" />
-      <DxColumn data-field="City" />
-      <DxColumn data-field="State" />
-      <DxColumn data-field="Position" :width="130" />
+      <DxColumn data-field="FirstName"/>
+      <DxColumn data-field="LastName"/>
+      <DxColumn data-field="City"/>
+      <DxColumn data-field="State"/>
+      <DxColumn
+        data-field="Position"
+        :width="130"
+      />
     </DxDataGrid>
 
     <DxChart
@@ -322,14 +336,29 @@ const excelCancelOptions = {
         hover-mode="allArgumentPoints"
         selection-mode="allArgumentPoints"
       >
-        <DxLabel :visible="true" :format="CHART_LABEL_FORMAT" />
+        <DxLabel
+          :visible="true"
+          :format="CHART_LABEL_FORMAT"
+        />
       </DxCommonSeriesSettings>
-      <DxSeries value-field="year2004" name="2004" />
-      <DxSeries value-field="year2001" name="2001" />
-      <DxSeries value-field="year1998" name="1998" />
-      <DxTitle text="Gross State Product within the Great Lakes Region" />
-      <DxLegend vertical-alignment="top" horizontal-alignment="right" />
-      <DxChartExport :enabled="true" />
+      <DxSeries
+        value-field="year2004"
+        name="2004"
+      />
+      <DxSeries
+        value-field="year2001"
+        name="2001"
+      />
+      <DxSeries
+        value-field="year1998"
+        name="1998"
+      />
+      <DxTitle text="Gross State Product within the Great Lakes Region"/>
+      <DxLegend
+        vertical-alignment="top"
+        horizontal-alignment="right"
+      />
+      <DxChartExport :enabled="true"/>
     </DxChart>
   </div>
 </template>

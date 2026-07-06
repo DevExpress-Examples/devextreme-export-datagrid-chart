@@ -24,13 +24,26 @@
     height="auto"
     [showCloseButton]="true"
   >
-    <dxi-popup-toolbar-item widget="dxButton" toolbar="bottom" location="after"
-      [options]="pdfExportButtonOptions">
+    <dxi-popup-toolbar-item
+      widget="dxButton"
+      toolbar="bottom"
+      location="after"
+      [options]="pdfExportButtonOptions"
+    >
     </dxi-popup-toolbar-item>
-    <dxi-popup-toolbar-item widget="dxButton" toolbar="bottom" location="after"
-      [options]="pdfCancelButtonOptions">
+    <dxi-popup-toolbar-item
+      widget="dxButton"
+      toolbar="bottom"
+      location="after"
+      [options]="pdfCancelButtonOptions"
+    >
     </dxi-popup-toolbar-item>
-    <dx-form [formData]="pdfFormData" labelLocation="top" [colCount]="1" [items]="pdfFormItems"></dx-form>
+    <dx-form
+      [formData]="pdfFormData"
+      labelLocation="top"
+      [colCount]="1"
+      [items]="pdfFormItems"
+    ></dx-form>
   </dx-popup>
 
   <!-- Excel Popup -->
@@ -41,13 +54,26 @@
     height="auto"
     [showCloseButton]="true"
   >
-    <dxi-popup-toolbar-item widget="dxButton" toolbar="bottom" location="after"
-      [options]="excelExportButtonOptions">
+    <dxi-popup-toolbar-item
+      widget="dxButton"
+      toolbar="bottom"
+      location="after"
+      [options]="excelExportButtonOptions"
+    >
     </dxi-popup-toolbar-item>
-    <dxi-popup-toolbar-item widget="dxButton" toolbar="bottom" location="after"
-      [options]="excelCancelButtonOptions">
+    <dxi-popup-toolbar-item
+      widget="dxButton"
+      toolbar="bottom"
+      location="after"
+      [options]="excelCancelButtonOptions"
+    >
     </dxi-popup-toolbar-item>
-    <dx-form [formData]="excelFormData" labelLocation="top" [colCount]="1" [items]="excelFormItems"></dx-form>
+    <dx-form
+      [formData]="excelFormData"
+      labelLocation="top"
+      [colCount]="1"
+      [items]="excelFormItems"
+    ></dx-form>
   </dx-popup>
 
   <dx-data-grid
