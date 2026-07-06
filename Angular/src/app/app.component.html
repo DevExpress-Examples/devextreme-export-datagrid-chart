@@ -1,3 +1,85 @@
-<div class="default-style">
-  <dx-button [text]="buttonText" (onClick)="onClick($event)"></dx-button>
+<div class="main">
+  <div class="buttons-container">
+    <dx-button
+      text="Export to PDF"
+      icon="exportpdf"
+      type="default"
+      stylingMode="contained"
+      (onClick)="showPdfPopup()"
+    ></dx-button>
+    <dx-button
+      text="Export to Excel"
+      icon="xlsxfile"
+      type="success"
+      stylingMode="contained"
+      (onClick)="showExcelPopup()"
+    ></dx-button>
+  </div>
+
+  <!-- PDF Popup -->
+  <dx-popup
+    title="Export to PDF"
+    [(visible)]="pdfVisible"
+    [width]="380"
+    height="auto"
+    [showCloseButton]="true"
+  >
+    <dxi-popup-toolbar-item widget="dxButton" toolbar="bottom" location="after"
+      [options]="pdfExportButtonOptions">
+    </dxi-popup-toolbar-item>
+    <dxi-popup-toolbar-item widget="dxButton" toolbar="bottom" location="after"
+      [options]="pdfCancelButtonOptions">
+    </dxi-popup-toolbar-item>
+    <dx-form [formData]="pdfFormData" labelLocation="top" [colCount]="1" [items]="pdfFormItems"></dx-form>
+  </dx-popup>
+
+  <!-- Excel Popup -->
+  <dx-popup
+    title="Export to Excel"
+    [(visible)]="excelVisible"
+    [width]="380"
+    height="auto"
+    [showCloseButton]="true"
+  >
+    <dxi-popup-toolbar-item widget="dxButton" toolbar="bottom" location="after"
+      [options]="excelExportButtonOptions">
+    </dxi-popup-toolbar-item>
+    <dxi-popup-toolbar-item widget="dxButton" toolbar="bottom" location="after"
+      [options]="excelCancelButtonOptions">
+    </dxi-popup-toolbar-item>
+    <dx-form [formData]="excelFormData" labelLocation="top" [colCount]="1" [items]="excelFormItems"></dx-form>
+  </dx-popup>
+
+  <dx-data-grid
+    #grid
+    [dataSource]="employees"
+    [showBorders]="true"
+    keyExpr="ID"
+  >
+    <dxi-column dataField="FirstName"></dxi-column>
+    <dxi-column dataField="LastName"></dxi-column>
+    <dxi-column dataField="City"></dxi-column>
+    <dxi-column dataField="State"></dxi-column>
+    <dxi-column dataField="Position" [width]="130"></dxi-column>
+  </dx-data-grid>
+
+  <dx-chart
+    #chart
+    [dataSource]="chartDataSource"
+    title="Gross State Product within the Great Lakes Region"
+  >
+    <dxo-common-series-settings
+      argumentField="state"
+      type="bar"
+      hoverMode="allArgumentPoints"
+      selectionMode="allArgumentPoints"
+    >
+      <dxo-label [visible]="true" [format]="chartLabelFormat"></dxo-label>
+    </dxo-common-series-settings>
+    <dxi-series valueField="year2004" name="2004"></dxi-series>
+    <dxi-series valueField="year2001" name="2001"></dxi-series>
+    <dxi-series valueField="year1998" name="1998"></dxi-series>
+    <dxo-legend horizontalAlignment="right"></dxo-legend>
+    <dxo-export [enabled]="true"></dxo-export>
+  </dx-chart>
 </div>
