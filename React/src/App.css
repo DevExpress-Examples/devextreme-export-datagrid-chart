@@ -1,4 +1,19 @@
 .main {
-  margin: 50px;
-  width: 90vw;
+  padding: 20px;
+}
+
+.buttons-container {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.data-grid {
+  margin-bottom: 40px;
+  width: 400px;
+}
+
+.chart {
+  height: 400px;
+  width: 600px;
 }
