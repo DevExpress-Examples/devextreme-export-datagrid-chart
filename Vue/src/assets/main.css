@@ -6,3 +6,13 @@
   margin: 50px 50px;
   width: 90vh;
 }
+
+.buttons-container {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.data-grid {
+  margin-bottom: 20px;
+}
