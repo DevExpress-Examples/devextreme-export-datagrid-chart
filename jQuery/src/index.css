@@ -1,4 +1,12 @@
-.demo-container {
-    margin: 50px;
-    width: 90vw;
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+#DataGrid {
+  margin-bottom: 40px;
+  width: 400px;
+}
+#Chart {
+  height: 400px;
+  width: 600px;
 }
