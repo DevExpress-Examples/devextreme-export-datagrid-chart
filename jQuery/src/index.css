@@ -2,11 +2,13 @@ body {
   font-family: Arial, sans-serif;
   padding: 20px;
 }
-#DataGrid {
+
+#data-grid {
   margin-bottom: 40px;
   width: 400px;
 }
-#Chart {
+
+#chart {
   height: 400px;
   width: 600px;
 }

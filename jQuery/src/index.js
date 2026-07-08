@@ -1,8 +1,8 @@
 $(function () {
   window.jsPDF = window.jspdf.jsPDF;
 
-  var gridInstance  = InitGrid('DataGrid');
-  var chartInstance = InitChart('Chart');
+  var gridInstance  = InitGrid('data-grid');
+  var chartInstance = InitChart('chart');
   InitPdfPopup(gridInstance, chartInstance);
   InitExcelPopup(gridInstance, chartInstance);
   InitButtons();
