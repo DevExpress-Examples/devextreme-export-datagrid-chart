@@ -70,7 +70,7 @@ function InitChart(id) {
       { valueField: 'year1998', name: '1998' }
     ],
     title:  'Gross State Product within the Great Lakes Region',
-    legend: { verticalAlignment: 'center', horizontalAlignment: 'right' },
+    legend: { verticalAlignment: 'top', horizontalAlignment: 'right' },
     export: { enabled: true },
     onPointClick: function (e) { e.target.select(); }
   }).dxChart('instance');

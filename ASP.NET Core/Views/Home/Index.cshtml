@@ -1,29 +1,311 @@
-@using ASP_NET_Core.Models
+@model ASP_NET_Core.Models.ExportDashboardViewModel
 
-<h2>Home</h2>
-
-@(Html.DevExtreme().DataGrid<SampleOrder>()
-    .ShowBorders(true)
-    .DataSource(d => d.Mvc().Controller("SampleData").LoadAction("Get").Key("OrderID"))
-    .Columns(columns => {
-        columns.AddFor(m => m.OrderID);
-        columns.AddFor(m => m.OrderDate);
-        columns.AddFor(m => m.CustomerName);
-        columns.AddFor(m => m.ShipCountry);
-        columns.AddFor(m => m.ShipCity);
-    })
-    .Paging(p => p.PageSize(10))
-    .FilterRow(f => f.Visible(true))
-    .HeaderFilter(f => f.Visible(true))
-    .GroupPanel(p => p.Visible(true))
-    .Grouping(g => g.AutoExpandAll(false))
-    .RemoteOperations(true)
-    .Summary(s => s
-        .TotalItems(totalItems => {
-            totalItems.AddFor(m => m.ShipCity).SummaryType(SummaryType.Count);
-        })
-        .GroupItems(groupItems => {
-            groupItems.Add().SummaryType(SummaryType.Count);
-        })
+<div style="margin-bottom: 20px; display: flex; gap: 10px">
+    @(
+        Html.DevExtreme().Button()
+            .ID("btnExportPdf")
+            .Text("Export to PDF")
+            .Icon("exportpdf")
+            .Type(ButtonType.Default)
+            .StylingMode(ButtonStylingMode.Contained)
+            .OnClick("onExportPdfClick")
     )
+
+    @(
+        Html.DevExtreme().Button()
+            .ID("btnExportExcel")
+            .Text("Export to Excel")
+            .Icon("xlsxfile")
+            .Type(ButtonType.Success)
+            .StylingMode(ButtonStylingMode.Contained)
+            .OnClick("onExportExcelClick")
+    )
+</div>
+
+@(
+    Html.DevExtreme().Popup()
+        .ID("pdfPopup")
+        .Title("Export to PDF")
+        .Visible(false)
+        .Width(380)
+        .Height("auto")
+        .ShowCloseButton(true)
+        .DeferRendering(false)
+        .ContentTemplate(new TemplateName("pdfPopupContentTemplate"))
+        .ToolbarItems(items => {
+            items.Add()
+                .Widget(widget => widget.Button()
+                    .Text("Export")
+                    .Type(ButtonType.Default)
+                    .StylingMode(ButtonStylingMode.Contained)
+                    .OnClick("onPdfExportClick")
+                )
+                .Toolbar(Toolbar.Bottom)
+                .Location(ToolbarItemLocation.After);
+
+            items.Add()
+                .Widget(widget => widget.Button()
+                    .Text("Cancel")
+                    .OnClick("onPdfCancelClick")
+                )
+                .Toolbar(Toolbar.Bottom)
+                .Location(ToolbarItemLocation.After);
+        })
 )
+
+@(
+    Html.DevExtreme().Popup()
+        .ID("excelPopup")
+        .Title("Export to Excel")
+        .Visible(false)
+        .Width(380)
+        .Height("auto")
+        .ShowCloseButton(true)
+        .DeferRendering(false)
+        .ContentTemplate(new TemplateName("excelPopupContentTemplate"))
+        .ToolbarItems(items => {
+            items.Add()
+                .Widget(widget => widget.Button()
+                    .Text("Export")
+                    .Type(ButtonType.Success)
+                    .StylingMode(ButtonStylingMode.Contained)
+                    .OnClick("onExcelExportClick")
+                )
+                .Toolbar(Toolbar.Bottom)
+                .Location(ToolbarItemLocation.After);
+
+            items.Add()
+                .Widget(widget => widget.Button()
+                    .Text("Cancel")
+                    .OnClick("onExcelCancelClick")
+                )
+                .Toolbar(Toolbar.Bottom)
+                .Location(ToolbarItemLocation.After);
+        })
+)
+
+@(
+    Html.DevExtreme().DataGrid<ASP_NET_Core.Models.Employee>()
+        .ID("data-grid")
+        .DataSource(Model.Employees)
+        .ShowBorders(true)
+        .KeyExpr("ID")
+        .Columns(columns => {
+            columns.AddFor(m => m.FirstName);
+            columns.AddFor(m => m.LastName);
+            columns.AddFor(m => m.City);
+            columns.AddFor(m => m.State);
+            columns.AddFor(m => m.Position).Width(130);
+        })
+)
+
+@(
+    Html.DevExtreme().Chart()
+        .ID("chart")
+        .DataSource(Model.ChartData)
+        .CommonSeriesSettings(settings => settings
+            .ArgumentField("State")
+            .Type(SeriesType.Bar)
+            .HoverMode(ChartSeriesHoverMode.AllArgumentPoints)
+            .SelectionMode(ChartSeriesSelectionMode.AllArgumentPoints)
+            .Label(label => label
+                .Visible(true)
+                .Format(format => format.Type(Format.FixedPoint).Precision(0))
+            )
+        )
+        .Series(series => {
+            series.Add().ValueField("Year2004").Name("2004");
+            series.Add().ValueField("Year2001").Name("2001");
+            series.Add().ValueField("Year1998").Name("1998");
+        })
+        .Title("Gross State Product within the Great Lakes Region")
+        .Legend(legend => legend.VerticalAlignment(VerticalEdge.Top).HorizontalAlignment(HorizontalAlignment.Right))
+        .Export(export => export.Enabled(true))
+        .OnPointClick("onChartPointClick")
+)
+
+@using (Html.DevExtreme().NamedTemplate("pdfPopupContentTemplate")) {
+    <div style="display: grid; gap: 12px; padding-top: 6px;">
+        <div>
+            <div style="margin-bottom: 6px;">Page Format</div>
+            @(
+                Html.DevExtreme().SelectBox()
+                    .ID("pdfPageSize")
+                    .Items(new[] { "A1", "A2", "A3", "A4", "A5", "A6", "Letter", "Legal" })
+                    .Value("A4")
+            )
+        </div>
+        <div>
+            <div style="margin-bottom: 6px;">Orientation</div>
+            @(
+                Html.DevExtreme().SelectBox()
+                    .ID("pdfOrientation")
+                    .DataSource(new[] {
+                        new { text = "Portrait", value = "p" },
+                        new { text = "Landscape", value = "l" }
+                    })
+                    .DisplayExpr("text")
+                    .ValueExpr("value")
+                    .Value("p")
+            )
+        </div>
+    </div>
+}
+
+@using (Html.DevExtreme().NamedTemplate("excelPopupContentTemplate")) {
+    <div style="display: grid; gap: 12px; padding-top: 6px;">
+        <div>
+            <div style="margin-bottom: 6px;">File Name</div>
+            @(
+                Html.DevExtreme().TextBox()
+                    .ID("excelFileName")
+                    .Value("DataGrid")
+                    .Placeholder("Enter file name")
+            )
+        </div>
+        <div>
+            <div style="margin-bottom: 6px;">Chart Image Offset from DataGrid (cells)</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div>
+                    <div style="margin-bottom: 6px;">Column Offset</div>
+                    @(
+                        Html.DevExtreme().NumberBox()
+                            .ID("excelImageCol")
+                            .Min(0)
+                            .ShowSpinButtons(true)
+                            .Value(1)
+                    )
+                </div>
+                <div>
+                    <div style="margin-bottom: 6px;">Row Offset</div>
+                    @(
+                        Html.DevExtreme().NumberBox()
+                            .ID("excelImageRow")
+                            .Min(0)
+                            .ShowSpinButtons(true)
+                            .Value(1)
+                    )
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    let gridInstance;
+    let chartInstance;
+
+    $(function () {
+        window.jsPDF = window.jspdf.jsPDF;
+        gridInstance = $("#data-grid").dxDataGrid("instance");
+        chartInstance = $("#chart").dxChart("instance");
+    });
+
+    function onExportPdfClick() {
+        $("#pdfPopup").dxPopup("instance").show();
+    }
+
+    function onExportExcelClick() {
+        $("#excelPopup").dxPopup("instance").show();
+    }
+
+    function onPdfCancelClick() {
+        $("#pdfPopup").dxPopup("instance").hide();
+    }
+
+    function onExcelCancelClick() {
+        $("#excelPopup").dxPopup("instance").hide();
+    }
+
+    function onPdfExportClick() {
+        const pageSize = $("#pdfPageSize").dxSelectBox("instance").option("value");
+        const orientation = $("#pdfOrientation").dxSelectBox("instance").option("value");
+        exportGridToPdf(pageSize, orientation, gridInstance, chartInstance);
+        $("#pdfPopup").dxPopup("instance").hide();
+    }
+
+    function onExcelExportClick() {
+        const fileName = $("#excelFileName").dxTextBox("instance").option("value") || "DataGrid";
+        const imageCol = $("#excelImageCol").dxNumberBox("instance").option("value");
+        const imageRow = $("#excelImageRow").dxNumberBox("instance").option("value");
+        exportGridToExcel(fileName, imageCol, imageRow, gridInstance, chartInstance);
+        $("#excelPopup").dxPopup("instance").hide();
+    }
+
+    function onChartPointClick(e) {
+        e.target.select();
+    }
+
+    function addChartToPdf(pdfDoc, element, x, y, sourceW, sourceH) {
+        const chartInstance = $(element).dxChart("instance");
+        chartInstance.option("export.enabled", false);
+
+        const pageWidth = pdfDoc.internal.pageSize.getWidth();
+        const pageHeight = pdfDoc.internal.pageSize.getHeight();
+        const maxW = pageWidth - x * 2;
+        const maxH = pageHeight - y - 30;
+
+        const ratio = Math.min(maxW / sourceW, maxH / sourceH);
+        const scaledW = sourceW * ratio;
+        const scaledH = sourceH * ratio;
+
+        return htmlToImage.toPng(element, {
+            cacheBust: true,
+            backgroundColor: "#ffffff",
+            skipFonts: true
+        }).then(function (dataUrl) {
+            pdfDoc.addImage(dataUrl, "PNG", x, y, scaledW, scaledH);
+        }).finally(function () {
+            chartInstance.option("export.enabled", true);
+        });
+    }
+
+    function exportGridToPdf(pageSize, orientation, grid, chart) {
+        const pdfDoc = new jsPDF(orientation, "pt", pageSize.toLowerCase());
+        const colW = 100;
+
+        DevExpress.pdfExporter.exportDataGrid({
+            jsPDFDocument: pdfDoc,
+            component: grid,
+            topLeft: { x: 10, y: 15 },
+            columnWidths: [colW, colW, colW, colW, colW]
+        }).then(function () {
+            const chartEl = chart.element()[0];
+            return addChartToPdf(pdfDoc, chartEl, 50, 300, chartEl.scrollWidth, chartEl.scrollHeight);
+        }).then(function () {
+            pdfDoc.save("filePDF.pdf");
+        });
+    }
+
+    function exportGridToExcel(fileName, imageCol, imageRow, grid, chart) {
+        const workbook = new ExcelJS.Workbook();
+        const worksheet = workbook.addWorksheet("DataGrid");
+
+        DevExpress.excelExporter.exportDataGrid({
+            component: grid,
+            worksheet: worksheet,
+            autoFilterEnabled: true
+        }).then(function (cellRange) {
+            const chartEl = chart.element()[0];
+            chart.option("export.enabled", false);
+
+            return htmlToImage.toPng(chartEl, {
+                cacheBust: true,
+                backgroundColor: "#ffffff",
+                skipFonts: true
+            }).then(function (dataUrl) {
+                chart.option("export.enabled", true);
+
+                const imageId = workbook.addImage({ base64: dataUrl, extension: "png" });
+                worksheet.addImage(imageId, {
+                    tl: { col: imageCol, row: cellRange.to.row + imageRow },
+                    ext: { width: 600, height: 400 }
+                });
+
+                return workbook.xlsx.writeBuffer();
+            });
+        }).then(function (buffer) {
+            saveAs(new Blob([buffer], { type: "application/octet-stream" }), fileName + ".xlsx");
+        });
+    }
+</script>
