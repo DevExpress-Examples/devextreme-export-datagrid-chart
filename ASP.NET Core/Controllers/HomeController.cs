@@ -2,12 +2,18 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using ASP_NET_Core.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ASP_NET_Core.Controllers;
 public class HomeController: Controller {
     public IActionResult Index() {
-        return View();
+        var model = new ExportDashboardViewModel {
+            Employees = DemoData.Employees,
+            ChartData = DemoData.StateProducts
+        };
+
+        return View(model);
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
