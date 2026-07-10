@@ -8,7 +8,7 @@
             .Icon("exportpdf")
             .Type(ButtonType.Default)
             .StylingMode(ButtonStylingMode.Contained)
-            .OnClick("onExportPdfClick")
+            .OnClick("openPdfExportPopup")
     )
 
     @(
@@ -18,7 +18,7 @@
             .Icon("xlsxfile")
             .Type(ButtonType.Success)
             .StylingMode(ButtonStylingMode.Contained)
-            .OnClick("onExportExcelClick")
+            .OnClick("openExcelExportPopup")
     )
 </div>
 
@@ -201,11 +201,11 @@
         chartInstance = $("#chart").dxChart("instance");
     });
 
-    function onExportPdfClick() {
+    function openPdfExportPopup() {
         $("#pdfPopup").dxPopup("instance").show();
     }
 
-    function onExportExcelClick() {
+    function openExcelExportPopup() {
         $("#excelPopup").dxPopup("instance").show();
     }
 
