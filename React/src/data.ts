@@ -129,3 +129,22 @@ export const chartDataSource: StateData[] = [
     year2004: 211.727,
   },
 ];
+
+export const PDF_PAGE_SIZE_LABEL = { text: 'Page Format' };
+export const PDF_PAGE_SIZE_EDITOR_OPTIONS = { items: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'Letter', 'Legal'] };
+export const PDF_ORIENTATION_LABEL = { text: 'Orientation' };
+export const PDF_ORIENTATION_EDITOR_OPTIONS = {
+  dataSource: [
+    { text: 'Portrait', value: 'p' },
+    { text: 'Landscape', value: 'l' },
+  ],
+  displayExpr: 'text',
+  valueExpr: 'value',
+};
+export const EXCEL_FILE_NAME_LABEL = { text: 'File Name' };
+export const EXCEL_FILE_NAME_EDITOR_OPTIONS = { placeholder: 'Enter file name' };
+export const EXCEL_IMAGE_COL_LABEL = { text: 'Column Offset' };
+export const EXCEL_IMAGE_COL_EDITOR_OPTIONS = { min: 0, showSpinButtons: true };
+export const EXCEL_IMAGE_ROW_LABEL = { text: 'Row Offset' };
+export const EXCEL_IMAGE_ROW_EDITOR_OPTIONS = { min: 0, showSpinButtons: true };
+export const CHART_LABEL_FORMAT = { type: 'fixedPoint', precision: 0 };
