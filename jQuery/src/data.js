@@ -96,3 +96,68 @@ var dataSource = [{
   year2001: 182.373,
   year2004: 211.727
 }];
+
+var PDF_PAGE_SIZE_LABEL = { text: 'Page Format' };
+var PDF_PAGE_SIZE_EDITOR_OPTIONS = { items: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'Letter', 'Legal'] };
+var PDF_ORIENTATION_LABEL = { text: 'Orientation' };
+var PDF_ORIENTATION_EDITOR_OPTIONS = {
+  dataSource: [
+    { text: 'Portrait', value: 'p' },
+    { text: 'Landscape', value: 'l' }
+  ],
+  displayExpr: 'text',
+  valueExpr: 'value'
+};
+var EXCEL_FILE_NAME_LABEL = { text: 'File Name' };
+var EXCEL_FILE_NAME_EDITOR_OPTIONS = { placeholder: 'Enter file name' };
+var EXCEL_IMAGE_COL_LABEL = { text: 'Column Offset' };
+var EXCEL_IMAGE_COL_EDITOR_OPTIONS = { min: 0, showSpinButtons: true };
+var EXCEL_IMAGE_ROW_LABEL = { text: 'Row Offset' };
+var EXCEL_IMAGE_ROW_EDITOR_OPTIONS = { min: 0, showSpinButtons: true };
+var CHART_LABEL_FORMAT = { type: 'fixedPoint', precision: 0 };
+
+var pdfFormData = { pageSize: 'A4', orientation: 'p' };
+var excelFormData = { fileName: 'DataGrid', imageCol: 1, imageRow: 1 };
+
+var PDF_FORM_ITEMS = [
+  {
+    dataField: 'pageSize',
+    label: PDF_PAGE_SIZE_LABEL,
+    editorType: 'dxSelectBox',
+    editorOptions: PDF_PAGE_SIZE_EDITOR_OPTIONS
+  },
+  {
+    dataField: 'orientation',
+    label: PDF_ORIENTATION_LABEL,
+    editorType: 'dxSelectBox',
+    editorOptions: PDF_ORIENTATION_EDITOR_OPTIONS
+  }
+];
+
+var EXCEL_FORM_ITEMS = [
+  {
+    dataField: 'fileName',
+    label: EXCEL_FILE_NAME_LABEL,
+    editorType: 'dxTextBox',
+    editorOptions: EXCEL_FILE_NAME_EDITOR_OPTIONS
+  },
+  {
+    itemType: 'group',
+    caption: 'Chart Image Offset from DataGrid (cells)',
+    colCount: 2,
+    items: [
+      {
+        dataField: 'imageCol',
+        label: EXCEL_IMAGE_COL_LABEL,
+        editorType: 'dxNumberBox',
+        editorOptions: EXCEL_IMAGE_COL_EDITOR_OPTIONS
+      },
+      {
+        dataField: 'imageRow',
+        label: EXCEL_IMAGE_ROW_LABEL,
+        editorType: 'dxNumberBox',
+        editorOptions: EXCEL_IMAGE_ROW_EDITOR_OPTIONS
+      }
+    ]
+  }
+];

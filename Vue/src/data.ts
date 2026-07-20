@@ -1,3 +1,5 @@
+import type { dxFormGroupItem, dxFormSimpleItem } from 'devextreme/ui/form';
+
 export interface Employee {
   ID: number;
   FirstName: string;
@@ -33,4 +35,66 @@ export const chartDataSource: StateData[] = [
   { state: 'Michigan', year1998: 308.845, year2001: 335.793, year2004: 372.576 },
   { state: 'Ohio', year1998: 348.555, year2001: 374.771, year2004: 418.258 },
   { state: 'Wisconsin', year1998: 160.274, year2001: 182.373, year2004: 211.727 },
+];
+
+export const PDF_PAGE_SIZE_LABEL = { text: 'Page Format' };
+export const PDF_PAGE_SIZE_EDITOR_OPTIONS = { items: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'Letter', 'Legal'] };
+export const PDF_ORIENTATION_LABEL = { text: 'Orientation' };
+export const PDF_ORIENTATION_EDITOR_OPTIONS = {
+  dataSource: [
+    { text: 'Portrait', value: 'p' },
+    { text: 'Landscape', value: 'l' },
+  ],
+  displayExpr: 'text',
+  valueExpr: 'value',
+};
+export const EXCEL_FILE_NAME_LABEL = { text: 'File Name' };
+export const EXCEL_FILE_NAME_EDITOR_OPTIONS = { placeholder: 'Enter file name' };
+export const EXCEL_IMAGE_COL_LABEL = { text: 'Column Offset' };
+export const EXCEL_IMAGE_COL_EDITOR_OPTIONS = { min: 0, showSpinButtons: true };
+export const EXCEL_IMAGE_ROW_LABEL = { text: 'Row Offset' };
+export const EXCEL_IMAGE_ROW_EDITOR_OPTIONS = { min: 0, showSpinButtons: true };
+export const CHART_LABEL_FORMAT = { type: 'fixedPoint', precision: 0 };
+
+export const PDF_FORM_ITEMS: dxFormSimpleItem[] = [
+  {
+    dataField: 'pageSize',
+    label: PDF_PAGE_SIZE_LABEL,
+    editorType: 'dxSelectBox',
+    editorOptions: PDF_PAGE_SIZE_EDITOR_OPTIONS,
+  },
+  {
+    dataField: 'orientation',
+    label: PDF_ORIENTATION_LABEL,
+    editorType: 'dxSelectBox',
+    editorOptions: PDF_ORIENTATION_EDITOR_OPTIONS,
+  },
+];
+
+export const EXCEL_FORM_ITEMS: (dxFormSimpleItem | dxFormGroupItem)[] = [
+  {
+    dataField: 'fileName',
+    label: EXCEL_FILE_NAME_LABEL,
+    editorType: 'dxTextBox',
+    editorOptions: EXCEL_FILE_NAME_EDITOR_OPTIONS,
+  },
+  {
+    itemType: 'group',
+    caption: 'Chart Image Offset from DataGrid (cells)',
+    colCount: 2,
+    items: [
+      {
+        dataField: 'imageCol',
+        label: EXCEL_IMAGE_COL_LABEL,
+        editorType: 'dxNumberBox',
+        editorOptions: EXCEL_IMAGE_COL_EDITOR_OPTIONS,
+      } as dxFormSimpleItem,
+      {
+        dataField: 'imageRow',
+        label: EXCEL_IMAGE_ROW_LABEL,
+        editorType: 'dxNumberBox',
+        editorOptions: EXCEL_IMAGE_ROW_EDITOR_OPTIONS,
+      } as dxFormSimpleItem,
+    ],
+  },
 ];
