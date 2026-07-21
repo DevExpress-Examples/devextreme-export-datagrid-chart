@@ -39,18 +39,18 @@
     >
     </dxi-popup-toolbar-item>
     <dx-form [formData]="pdfFormData" labelLocation="top" [colCount]="1">
-      <dxi-item
+      <dxi-form-item
         dataField="pageSize"
         [label]="pdfPageSizeLabel"
         editorType="dxSelectBox"
         [editorOptions]="pdfPageSizeEditorOptions"
-      ></dxi-item>
-      <dxi-item
+      ></dxi-form-item>
+      <dxi-form-item
         dataField="orientation"
         [label]="pdfOrientationLabel"
         editorType="dxSelectBox"
         [editorOptions]="pdfOrientationEditorOptions"
-      ></dxi-item>
+      ></dxi-form-item>
     </dx-form>
   </dx-popup>
 
@@ -77,30 +77,30 @@
     >
     </dxi-popup-toolbar-item>
     <dx-form [formData]="excelFormData" labelLocation="top" [colCount]="1">
-      <dxi-item
+      <dxi-form-item
         dataField="fileName"
         [label]="excelFileNameLabel"
         editorType="dxTextBox"
         [editorOptions]="excelFileNameEditorOptions"
-      ></dxi-item>
-      <dxi-item
+      ></dxi-form-item>
+      <dxi-form-item
         itemType="group"
         caption="Chart Image Offset from DataGrid (cells)"
         [colCount]="2"
       >
-        <dxi-item
+        <dxi-form-item
           dataField="imageCol"
           [label]="excelImageColLabel"
           editorType="dxNumberBox"
           [editorOptions]="excelImageColEditorOptions"
-        ></dxi-item>
-        <dxi-item
+        ></dxi-form-item>
+        <dxi-form-item
           dataField="imageRow"
           [label]="excelImageRowLabel"
           editorType="dxNumberBox"
           [editorOptions]="excelImageRowEditorOptions"
-        ></dxi-item>
-      </dxi-item>
+        ></dxi-form-item>
+      </dxi-form-item>
     </dx-form>
   </dx-popup>
 
@@ -110,11 +110,14 @@
     [showBorders]="true"
     keyExpr="ID"
   >
-    <dxi-column dataField="FirstName"></dxi-column>
-    <dxi-column dataField="LastName"></dxi-column>
-    <dxi-column dataField="City"></dxi-column>
-    <dxi-column dataField="State"></dxi-column>
-    <dxi-column dataField="Position" [width]="130"></dxi-column>
+    <dxi-data-grid-column dataField="FirstName"></dxi-data-grid-column>
+    <dxi-data-grid-column dataField="LastName"></dxi-data-grid-column>
+    <dxi-data-grid-column dataField="City"></dxi-data-grid-column>
+    <dxi-data-grid-column dataField="State"></dxi-data-grid-column>
+    <dxi-data-grid-column
+      dataField="Position"
+      [width]="130"
+    ></dxi-data-grid-column>
   </dx-data-grid>
 
   <dx-chart
@@ -128,15 +131,18 @@
       hoverMode="allArgumentPoints"
       selectionMode="allArgumentPoints"
     >
-      <dxo-label [visible]="true" [format]="chartLabelFormat"></dxo-label>
+      <dxo-chart-label
+        [visible]="true"
+        [format]="chartLabelFormat"
+      ></dxo-chart-label>
     </dxo-common-series-settings>
-    <dxi-series valueField="year2004" name="2004"></dxi-series>
-    <dxi-series valueField="year2001" name="2001"></dxi-series>
-    <dxi-series valueField="year1998" name="1998"></dxi-series>
-    <dxo-legend
+    <dxi-chart-series valueField="year2004" name="2004"></dxi-chart-series>
+    <dxi-chart-series valueField="year2001" name="2001"></dxi-chart-series>
+    <dxi-chart-series valueField="year1998" name="1998"></dxi-chart-series>
+    <dxo-chart-legend
       verticalAlignment="top"
       horizontalAlignment="right"
-    ></dxo-legend>
-    <dxo-export [enabled]="true"></dxo-export>
+    ></dxo-chart-legend>
+    <dxo-chart-export [enabled]="true"></dxo-chart-export>
   </dx-chart>
 </div>
