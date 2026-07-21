@@ -71,6 +71,21 @@ export const PDF_FORM_ITEMS: dxFormSimpleItem[] = [
   },
 ];
 
+const EXCEL_IMAGE_OFFSET_ITEMS: dxFormSimpleItem[] = [
+  {
+    dataField: 'imageCol',
+    label: EXCEL_IMAGE_COL_LABEL,
+    editorType: 'dxNumberBox',
+    editorOptions: EXCEL_IMAGE_COL_EDITOR_OPTIONS,
+  },
+  {
+    dataField: 'imageRow',
+    label: EXCEL_IMAGE_ROW_LABEL,
+    editorType: 'dxNumberBox',
+    editorOptions: EXCEL_IMAGE_ROW_EDITOR_OPTIONS,
+  },
+];
+
 export const EXCEL_FORM_ITEMS: (dxFormSimpleItem | dxFormGroupItem)[] = [
   {
     dataField: 'fileName',
@@ -82,19 +97,6 @@ export const EXCEL_FORM_ITEMS: (dxFormSimpleItem | dxFormGroupItem)[] = [
     itemType: 'group',
     caption: 'Chart Image Offset from DataGrid (cells)',
     colCount: 2,
-    items: [
-      {
-        dataField: 'imageCol',
-        label: EXCEL_IMAGE_COL_LABEL,
-        editorType: 'dxNumberBox',
-        editorOptions: EXCEL_IMAGE_COL_EDITOR_OPTIONS,
-      } as dxFormSimpleItem,
-      {
-        dataField: 'imageRow',
-        label: EXCEL_IMAGE_ROW_LABEL,
-        editorType: 'dxNumberBox',
-        editorOptions: EXCEL_IMAGE_ROW_EDITOR_OPTIONS,
-      } as dxFormSimpleItem,
-    ],
+    items: EXCEL_IMAGE_OFFSET_ITEMS,
   },
 ];

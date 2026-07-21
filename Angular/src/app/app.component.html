@@ -42,8 +42,20 @@
       [formData]="pdfFormData"
       labelLocation="top"
       [colCount]="1"
-      [items]="pdfFormItems"
-    ></dx-form>
+    >
+      <dxi-item
+        dataField="pageSize"
+        [label]="pdfPageSizeLabel"
+        editorType="dxSelectBox"
+        [editorOptions]="pdfPageSizeEditorOptions"
+      ></dxi-item>
+      <dxi-item
+        dataField="orientation"
+        [label]="pdfOrientationLabel"
+        editorType="dxSelectBox"
+        [editorOptions]="pdfOrientationEditorOptions"
+      ></dxi-item>
+    </dx-form>
   </dx-popup>
 
   <!-- Excel Popup -->
@@ -72,8 +84,32 @@
       [formData]="excelFormData"
       labelLocation="top"
       [colCount]="1"
-      [items]="excelFormItems"
-    ></dx-form>
+    >
+      <dxi-item
+        dataField="fileName"
+        [label]="excelFileNameLabel"
+        editorType="dxTextBox"
+        [editorOptions]="excelFileNameEditorOptions"
+      ></dxi-item>
+      <dxi-item
+        itemType="group"
+        caption="Chart Image Offset from DataGrid (cells)"
+        [colCount]="2"
+      >
+        <dxi-item
+          dataField="imageCol"
+          [label]="excelImageColLabel"
+          editorType="dxNumberBox"
+          [editorOptions]="excelImageColEditorOptions"
+        ></dxi-item>
+        <dxi-item
+          dataField="imageRow"
+          [label]="excelImageRowLabel"
+          editorType="dxNumberBox"
+          [editorOptions]="excelImageRowEditorOptions"
+        ></dxi-item>
+      </dxi-item>
+    </dx-form>
   </dx-popup>
 
   <dx-data-grid

@@ -21,8 +21,8 @@ interface ExcelFormData {
 }
 
 interface UseGridExportOptions {
-  gridRef: Ref<{ instance: unknown } | undefined>;
-  chartRef: Ref<{ instance: unknown } | undefined>;
+  gridRef: Ref<{ instance: dxDataGrid } | undefined>;
+  chartRef: Ref<{ instance: dxChart } | undefined>;
 }
 
 async function addChartToPdf(
@@ -142,8 +142,8 @@ export function useGridExport({ gridRef, chartRef }: UseGridExportOptions) {
   };
 
   const handleExportPdf = async () => {
-    const grid = gridRef.value?.instance as unknown as dxDataGrid | undefined;
-    const chart = chartRef.value?.instance as unknown as dxChart | undefined;
+    const grid = gridRef.value?.instance;
+    const chart = chartRef.value?.instance;
 
     if (!grid || !chart) {
       return;
@@ -154,8 +154,8 @@ export function useGridExport({ gridRef, chartRef }: UseGridExportOptions) {
   };
 
   const handleExportExcel = async () => {
-    const grid = gridRef.value?.instance as unknown as dxDataGrid | undefined;
-    const chart = chartRef.value?.instance as unknown as dxChart | undefined;
+    const grid = gridRef.value?.instance;
+    const chart = chartRef.value?.instance;
 
     if (!grid || !chart) {
       return;

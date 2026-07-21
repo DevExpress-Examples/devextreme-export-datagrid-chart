@@ -12,13 +12,21 @@ import DxChart, {
 } from 'devextreme-vue/chart';
 import DxButton from 'devextreme-vue/button';
 import DxPopup, { DxToolbarItem } from 'devextreme-vue/popup';
-import DxForm from 'devextreme-vue/form';
+import DxForm, { DxSimpleItem, DxGroupItem } from 'devextreme-vue/form';
 import {
   employees,
   chartDataSource,
   CHART_LABEL_FORMAT,
-  PDF_FORM_ITEMS,
-  EXCEL_FORM_ITEMS,
+  PDF_PAGE_SIZE_LABEL,
+  PDF_PAGE_SIZE_EDITOR_OPTIONS,
+  PDF_ORIENTATION_LABEL,
+  PDF_ORIENTATION_EDITOR_OPTIONS,
+  EXCEL_FILE_NAME_LABEL,
+  EXCEL_FILE_NAME_EDITOR_OPTIONS,
+  EXCEL_IMAGE_COL_LABEL,
+  EXCEL_IMAGE_COL_EDITOR_OPTIONS,
+  EXCEL_IMAGE_ROW_LABEL,
+  EXCEL_IMAGE_ROW_EDITOR_OPTIONS,
 } from '../data';
 import { useGridExport } from '../composables/useGridExport';
 
@@ -84,8 +92,20 @@ const {
         :form-data="pdfFormData"
         label-location="top"
         :col-count="1"
-        :items="PDF_FORM_ITEMS"
-      />
+      >
+        <DxSimpleItem
+          data-field="pageSize"
+          :label="PDF_PAGE_SIZE_LABEL"
+          editor-type="dxSelectBox"
+          :editor-options="PDF_PAGE_SIZE_EDITOR_OPTIONS"
+        />
+        <DxSimpleItem
+          data-field="orientation"
+          :label="PDF_ORIENTATION_LABEL"
+          editor-type="dxSelectBox"
+          :editor-options="PDF_ORIENTATION_EDITOR_OPTIONS"
+        />
+      </DxForm>
     </DxPopup>
 
     <DxPopup
@@ -112,8 +132,31 @@ const {
         :form-data="excelFormData"
         label-location="top"
         :col-count="1"
-        :items="EXCEL_FORM_ITEMS"
-      />
+      >
+        <DxSimpleItem
+          data-field="fileName"
+          :label="EXCEL_FILE_NAME_LABEL"
+          editor-type="dxTextBox"
+          :editor-options="EXCEL_FILE_NAME_EDITOR_OPTIONS"
+        />
+        <DxGroupItem
+          caption="Chart Image Offset from DataGrid (cells)"
+          :col-count="2"
+        >
+          <DxSimpleItem
+            data-field="imageCol"
+            :label="EXCEL_IMAGE_COL_LABEL"
+            editor-type="dxNumberBox"
+            :editor-options="EXCEL_IMAGE_COL_EDITOR_OPTIONS"
+          />
+          <DxSimpleItem
+            data-field="imageRow"
+            :label="EXCEL_IMAGE_ROW_LABEL"
+            editor-type="dxNumberBox"
+            :editor-options="EXCEL_IMAGE_ROW_EDITOR_OPTIONS"
+          />
+        </DxGroupItem>
+      </DxForm>
     </DxPopup>
 
     <DxDataGrid

@@ -4,8 +4,22 @@ import { DxDataGridModule, DxDataGridComponent } from 'devextreme-angular/ui/dat
 import { DxChartModule, DxChartComponent } from 'devextreme-angular/ui/chart';
 import { DxPopupModule } from 'devextreme-angular/ui/popup';
 import { DxiPopupToolbarItemModule } from 'devextreme-angular/ui/popup/nested';
-import { DxFormModule } from 'devextreme-angular/ui/form';
-import { employees, chartDataSource, CHART_LABEL_FORMAT, PDF_FORM_ITEMS, EXCEL_FORM_ITEMS } from './data';
+import { DxFormModule, DxiFormItemModule } from 'devextreme-angular/ui/form';
+import {
+  employees,
+  chartDataSource,
+  CHART_LABEL_FORMAT,
+  PDF_PAGE_SIZE_LABEL,
+  PDF_PAGE_SIZE_EDITOR_OPTIONS,
+  PDF_ORIENTATION_LABEL,
+  PDF_ORIENTATION_EDITOR_OPTIONS,
+  EXCEL_FILE_NAME_LABEL,
+  EXCEL_FILE_NAME_EDITOR_OPTIONS,
+  EXCEL_IMAGE_COL_LABEL,
+  EXCEL_IMAGE_COL_EDITOR_OPTIONS,
+  EXCEL_IMAGE_ROW_LABEL,
+  EXCEL_IMAGE_ROW_EDITOR_OPTIONS,
+} from './data';
 import { exportGridToPdf, exportGridToExcel } from './grid-export';
 
 
@@ -22,7 +36,7 @@ interface ExcelFormData {
 
 @Component({
   selector: 'app-root',
-  imports: [DxButtonModule, DxDataGridModule, DxChartModule, DxPopupModule, DxiPopupToolbarItemModule, DxFormModule],
+  imports: [DxButtonModule, DxDataGridModule, DxChartModule, DxPopupModule, DxiPopupToolbarItemModule, DxFormModule, DxiFormItemModule],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.Default,
   styleUrls: ['./app.component.scss'],
@@ -41,10 +55,16 @@ export class AppComponent {
   excelFormData: ExcelFormData = { fileName: 'DataGrid', imageCol: 1, imageRow: 1 };
 
   readonly chartLabelFormat = CHART_LABEL_FORMAT;
-
-  readonly pdfFormItems = PDF_FORM_ITEMS;
-
-  readonly excelFormItems = EXCEL_FORM_ITEMS;
+  readonly pdfPageSizeLabel = PDF_PAGE_SIZE_LABEL;
+  readonly pdfPageSizeEditorOptions = PDF_PAGE_SIZE_EDITOR_OPTIONS;
+  readonly pdfOrientationLabel = PDF_ORIENTATION_LABEL;
+  readonly pdfOrientationEditorOptions = PDF_ORIENTATION_EDITOR_OPTIONS;
+  readonly excelFileNameLabel = EXCEL_FILE_NAME_LABEL;
+  readonly excelFileNameEditorOptions = EXCEL_FILE_NAME_EDITOR_OPTIONS;
+  readonly excelImageColLabel = EXCEL_IMAGE_COL_LABEL;
+  readonly excelImageColEditorOptions = EXCEL_IMAGE_COL_EDITOR_OPTIONS;
+  readonly excelImageRowLabel = EXCEL_IMAGE_ROW_LABEL;
+  readonly excelImageRowEditorOptions = EXCEL_IMAGE_ROW_EDITOR_OPTIONS;
 
   showPdfPopup():   void { this.pdfVisible   = true; }
   showExcelPopup(): void { this.excelVisible = true; }
