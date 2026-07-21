@@ -38,11 +38,7 @@
       [options]="pdfCancelButtonOptions"
     >
     </dxi-popup-toolbar-item>
-    <dx-form
-      [formData]="pdfFormData"
-      labelLocation="top"
-      [colCount]="1"
-    >
+    <dx-form [formData]="pdfFormData" labelLocation="top" [colCount]="1">
       <dxi-item
         dataField="pageSize"
         [label]="pdfPageSizeLabel"
@@ -80,11 +76,7 @@
       [options]="excelCancelButtonOptions"
     >
     </dxi-popup-toolbar-item>
-    <dx-form
-      [formData]="excelFormData"
-      labelLocation="top"
-      [colCount]="1"
-    >
+    <dx-form [formData]="excelFormData" labelLocation="top" [colCount]="1">
       <dxi-item
         dataField="fileName"
         [label]="excelFileNameLabel"
