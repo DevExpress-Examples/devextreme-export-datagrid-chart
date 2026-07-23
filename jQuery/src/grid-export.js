@@ -85,6 +85,9 @@ function exportGridToPDF(pageSize, orientation, grid, chart) {
     return addChartToPDF(pdfDoc, chartEl, 50, 300, chartEl.scrollWidth, chartEl.scrollHeight);
   }).then(function () {
     pdfDoc.save('filePDF.pdf');
+  }).catch(function (error) {
+    DevExpress.ui.notify('PDF export failed.', 'error', 3000);
+    throw error;
   });
 }
 
@@ -105,18 +108,21 @@ function exportGridToExcel(fileName, imageCol, imageRow, grid, chart) {
       backgroundColor: '#ffffff',
       skipFonts: true
     }).then(function (dataUrl) {
-      chart.option('export.enabled', true);
-
       var imageId = workbook.addImage({ base64: dataUrl, extension: 'png' });
       worksheet.addImage(imageId, {
-        tl: { col: imageCol, row: cellRange.to.row + imageRow },
+        tl: { col: imageCol, row: (cellRange.to && cellRange.to.row ? cellRange.to.row : 0) + imageRow },
         ext: { width: 600, height: 400 }
       });
 
       return workbook.xlsx.writeBuffer();
+    }).finally(function () {
+      chart.option('export.enabled', true);
     });
   }).then(function (buffer) {
     saveAs(new Blob([buffer], { type: 'application/octet-stream' }), fileName + '.xlsx');
+  }).catch(function (error) {
+    DevExpress.ui.notify('Excel export failed.', 'error', 3000);
+    throw error;
   });
 }
 

@@ -3,8 +3,7 @@ import { DxButtonModule } from 'devextreme-angular/ui/button';
 import { DxDataGridModule, DxDataGridComponent } from 'devextreme-angular/ui/data-grid';
 import { DxChartModule, DxChartComponent } from 'devextreme-angular/ui/chart';
 import { DxPopupModule } from 'devextreme-angular/ui/popup';
-import { DxiPopupToolbarItemModule } from 'devextreme-angular/ui/popup/nested';
-import { DxFormModule, DxiFormItemModule } from 'devextreme-angular/ui/form';
+import { DxFormModule } from 'devextreme-angular/ui/form';
 import {
   employees,
   chartDataSource,
@@ -36,7 +35,7 @@ interface ExcelFormData {
 
 @Component({
   selector: 'app-root',
-  imports: [DxButtonModule, DxDataGridModule, DxChartModule, DxPopupModule, DxiPopupToolbarItemModule, DxFormModule, DxiFormItemModule],
+  imports: [DxButtonModule, DxDataGridModule, DxChartModule, DxPopupModule, DxFormModule],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.Default,
   styleUrls: ['./app.component.scss'],

@@ -1,5 +1,3 @@
-import type { dxFormGroupItem, dxFormSimpleItem } from 'devextreme/ui/form';
-
 export interface Employee {
   ID: number;
   FirstName: string;
@@ -55,48 +53,3 @@ export const EXCEL_IMAGE_COL_EDITOR_OPTIONS = { min: 0, showSpinButtons: true };
 export const EXCEL_IMAGE_ROW_LABEL = { text: 'Row Offset' };
 export const EXCEL_IMAGE_ROW_EDITOR_OPTIONS = { min: 0, showSpinButtons: true };
 export const CHART_LABEL_FORMAT = { type: 'fixedPoint', precision: 0 };
-
-export const PDF_FORM_ITEMS: dxFormSimpleItem[] = [
-  {
-    dataField: 'pageSize',
-    label: PDF_PAGE_SIZE_LABEL,
-    editorType: 'dxSelectBox',
-    editorOptions: PDF_PAGE_SIZE_EDITOR_OPTIONS,
-  },
-  {
-    dataField: 'orientation',
-    label: PDF_ORIENTATION_LABEL,
-    editorType: 'dxSelectBox',
-    editorOptions: PDF_ORIENTATION_EDITOR_OPTIONS,
-  },
-];
-
-const EXCEL_IMAGE_OFFSET_ITEMS: dxFormSimpleItem[] = [
-  {
-    dataField: 'imageCol',
-    label: EXCEL_IMAGE_COL_LABEL,
-    editorType: 'dxNumberBox',
-    editorOptions: EXCEL_IMAGE_COL_EDITOR_OPTIONS,
-  },
-  {
-    dataField: 'imageRow',
-    label: EXCEL_IMAGE_ROW_LABEL,
-    editorType: 'dxNumberBox',
-    editorOptions: EXCEL_IMAGE_ROW_EDITOR_OPTIONS,
-  },
-];
-
-export const EXCEL_FORM_ITEMS: (dxFormSimpleItem | dxFormGroupItem)[] = [
-  {
-    dataField: 'fileName',
-    label: EXCEL_FILE_NAME_LABEL,
-    editorType: 'dxTextBox',
-    editorOptions: EXCEL_FILE_NAME_EDITOR_OPTIONS,
-  },
-  {
-    itemType: 'group',
-    caption: 'Chart Image Offset from DataGrid (cells)',
-    colCount: 2,
-    items: EXCEL_IMAGE_OFFSET_ITEMS,
-  },
-];
