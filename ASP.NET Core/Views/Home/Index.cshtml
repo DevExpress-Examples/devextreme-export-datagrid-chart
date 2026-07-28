@@ -85,24 +85,23 @@
 )
 
 @(
-    Html.DevExtreme().DataGrid<ASP_NET_Core.Models.Employee>()
+    Html.DevExtreme().DataGrid<ASP_NET_Core.Models.StateProductData>()
         .ID("data-grid")
-        .DataSource(Model.Employees)
+        .DataSource(Model.StateProducts)
         .ShowBorders(true)
-        .KeyExpr("ID")
+        .KeyExpr("State")
         .Columns(columns => {
-            columns.AddFor(m => m.FirstName);
-            columns.AddFor(m => m.LastName);
-            columns.AddFor(m => m.City);
             columns.AddFor(m => m.State);
-            columns.AddFor(m => m.Position).Width(130);
+            columns.AddFor(m => m.Year2004).Caption("2004");
+            columns.AddFor(m => m.Year2001).Caption("2001");
+            columns.AddFor(m => m.Year1998).Caption("1998");
         })
 )
 
 @(
     Html.DevExtreme().Chart()
         .ID("chart")
-        .DataSource(Model.ChartData)
+        .DataSource(Model.StateProducts)
         .CommonSeriesSettings(settings => settings
             .ArgumentField("State")
             .Type(SeriesType.Bar)
@@ -125,70 +124,71 @@
 )
 
 @using (Html.DevExtreme().NamedTemplate("pdfPopupContentTemplate")) {
-    <div style="display: grid; gap: 12px; padding-top: 6px;">
-        <div>
-            <div style="margin-bottom: 6px;">Page Format</div>
-            @(
-                Html.DevExtreme().SelectBox()
-                    .ID("pdfPageSize")
-                    .Items(new[] { "A1", "A2", "A3", "A4", "A5", "A6", "Letter", "Legal" })
-                    .Value("A4")
-            )
-        </div>
-        <div>
-            <div style="margin-bottom: 6px;">Orientation</div>
-            @(
-                Html.DevExtreme().SelectBox()
-                    .ID("pdfOrientation")
-                    .DataSource(new[] {
-                        new { text = "Portrait", value = "p" },
-                        new { text = "Landscape", value = "l" }
-                    })
-                    .DisplayExpr("text")
-                    .ValueExpr("value")
-                    .Value("p")
-            )
-        </div>
-    </div>
+    @(
+        Html.DevExtreme().Form()
+            .ID("pdfForm")
+            .FormData(new {
+                pageSize = "A4",
+                orientation = "p"
+            })
+            .LabelLocation(FormLabelLocation.Top)
+            .ColCount(1)
+            .Items(items => {
+                items.AddSimple()
+                    .DataField("pageSize")
+                    .Label(label => label.Text("Page Format"))
+                    .Editor(editor => editor.SelectBox()
+                        .DataSource(new[] { "A1", "A2", "A3", "A4", "A5", "A6", "Letter", "Legal" })
+                    );
+
+                items.AddSimple()
+                    .DataField("orientation")
+                    .Label(label => label.Text("Orientation"))
+                    .Editor(editor => editor.SelectBox()
+                        .DataSource(new[] {
+                            new { text = "Portrait", value = "p" },
+                            new { text = "Landscape", value = "l" }
+                        })
+                        .DisplayExpr("text")
+                        .ValueExpr("value")
+                    );
+            })
+    )
 }
 
 @using (Html.DevExtreme().NamedTemplate("excelPopupContentTemplate")) {
-    <div style="display: grid; gap: 12px; padding-top: 6px;">
-        <div>
-            <div style="margin-bottom: 6px;">File Name</div>
-            @(
-                Html.DevExtreme().TextBox()
-                    .ID("excelFileName")
-                    .Value("DataGrid")
-                    .Placeholder("Enter file name")
-            )
-        </div>
-        <div>
-            <div style="margin-bottom: 6px;">Chart Image Offset from DataGrid (cells)</div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                <div>
-                    <div style="margin-bottom: 6px;">Column Offset</div>
-                    @(
-                        Html.DevExtreme().NumberBox()
-                            .ID("excelImageCol")
-                            .Min(0)
-                            .ShowSpinButtons(true)
-                            .Value(1)
-                    )
-                </div>
-                <div>
-                    <div style="margin-bottom: 6px;">Row Offset</div>
-                    @(
-                        Html.DevExtreme().NumberBox()
-                            .ID("excelImageRow")
-                            .Min(0)
-                            .ShowSpinButtons(true)
-                            .Value(1)
-                    )
-                </div>
-            </div>
-        </div>
-    </div>
+    @(
+        Html.DevExtreme().Form()
+            .ID("excelForm")
+            .FormData(new {
+                fileName = "DataGrid",
+                imageCol = 1,
+                imageRow = 1
+            })
+            .LabelLocation(FormLabelLocation.Top)
+            .ColCount(1)
+            .Items(items => {
+                items.AddSimple()
+                    .DataField("fileName")
+                    .Label(label => label.Text("File Name"))
+                    .Editor(editor => editor.TextBox().Placeholder("Enter file name"));
+
+                items.AddGroup()
+                    .Caption("Chart Image Offset from DataGrid (cells)")
+                    .ColCount(2)
+                    .Items(groupItems => {
+                        groupItems.AddSimple()
+                            .DataField("imageCol")
+                            .Label(label => label.Text("Column Offset"))
+                            .Editor(editor => editor.NumberBox().Min(0).ShowSpinButtons(true));
+
+                        groupItems.AddSimple()
+                            .DataField("imageRow")
+                            .Label(label => label.Text("Row Offset"))
+                            .Editor(editor => editor.NumberBox().Min(0).ShowSpinButtons(true));
+                    });
+            })
+    )
 }
 
 <script>
@@ -218,17 +218,14 @@
     }
 
     function onPdfExportClick() {
-        const pageSize = $("#pdfPageSize").dxSelectBox("instance").option("value");
-        const orientation = $("#pdfOrientation").dxSelectBox("instance").option("value");
-        exportGridToPdf(pageSize, orientation, gridInstance, chartInstance);
+        const data = $("#pdfForm").dxForm("instance").option("formData");
+        exportGridToPdf(data.pageSize, data.orientation, gridInstance, chartInstance);
         $("#pdfPopup").dxPopup("instance").hide();
     }
 
     function onExcelExportClick() {
-        const fileName = $("#excelFileName").dxTextBox("instance").option("value") || "DataGrid";
-        const imageCol = $("#excelImageCol").dxNumberBox("instance").option("value");
-        const imageRow = $("#excelImageRow").dxNumberBox("instance").option("value");
-        exportGridToExcel(fileName, imageCol, imageRow, gridInstance, chartInstance);
+        const data = $("#excelForm").dxForm("instance").option("formData");
+        exportGridToExcel(data.fileName || "DataGrid", data.imageCol, data.imageRow, gridInstance, chartInstance);
         $("#excelPopup").dxPopup("instance").hide();
     }
 
@@ -268,7 +265,7 @@
             jsPDFDocument: pdfDoc,
             component: grid,
             topLeft: { x: 10, y: 15 },
-            columnWidths: [colW, colW, colW, colW, colW]
+            columnWidths: [colW, colW, colW, colW]
         }).then(function () {
             const chartEl = chart.element()[0];
             return addChartToPdf(pdfDoc, chartEl, 50, 300, chartEl.scrollWidth, chartEl.scrollHeight);

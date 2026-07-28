@@ -49,7 +49,7 @@ export async function exportGridToPdf(
     jsPDFDocument: pdfDoc,
     component: grid,
     topLeft: { x: 10, y: 15 },
-    columnWidths: [colW, colW, colW, colW, colW],
+    columnWidths: [colW, colW, colW, colW],
   });
 
   const chartEl = chart.element() as HTMLElement;

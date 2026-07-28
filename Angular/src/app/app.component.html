@@ -41,16 +41,18 @@
     <dx-form [formData]="pdfFormData" labelLocation="top" [colCount]="1">
       <dxi-form-item
         dataField="pageSize"
-        [label]="pdfPageSizeLabel"
         editorType="dxSelectBox"
         [editorOptions]="pdfPageSizeEditorOptions"
-      ></dxi-form-item>
+      >
+        <dxo-label text="Page Format"></dxo-label>
+      </dxi-form-item>
       <dxi-form-item
         dataField="orientation"
-        [label]="pdfOrientationLabel"
         editorType="dxSelectBox"
         [editorOptions]="pdfOrientationEditorOptions"
-      ></dxi-form-item>
+      >
+        <dxo-label text="Orientation"></dxo-label>
+      </dxi-form-item>
     </dx-form>
   </dx-popup>
 
@@ -79,10 +81,11 @@
     <dx-form [formData]="excelFormData" labelLocation="top" [colCount]="1">
       <dxi-form-item
         dataField="fileName"
-        [label]="excelFileNameLabel"
         editorType="dxTextBox"
         [editorOptions]="excelFileNameEditorOptions"
-      ></dxi-form-item>
+      >
+        <dxo-label text="File Name"></dxo-label>
+      </dxi-form-item>
       <dxi-form-item
         itemType="group"
         caption="Chart Image Offset from DataGrid (cells)"
@@ -90,39 +93,49 @@
       >
         <dxi-form-item
           dataField="imageCol"
-          [label]="excelImageColLabel"
           editorType="dxNumberBox"
           [editorOptions]="excelImageColEditorOptions"
-        ></dxi-form-item>
+        >
+          <dxo-label text="Column Offset"></dxo-label>
+        </dxi-form-item>
         <dxi-form-item
           dataField="imageRow"
-          [label]="excelImageRowLabel"
           editorType="dxNumberBox"
           [editorOptions]="excelImageRowEditorOptions"
-        ></dxi-form-item>
+        >
+          <dxo-label text="Row Offset"></dxo-label>
+        </dxi-form-item>
       </dxi-form-item>
     </dx-form>
   </dx-popup>
 
   <dx-data-grid
     #grid
-    [dataSource]="employees"
+    [dataSource]="stateProducts"
     [showBorders]="true"
-    keyExpr="ID"
+    keyExpr="state"
   >
-    <dxi-data-grid-column dataField="FirstName"></dxi-data-grid-column>
-    <dxi-data-grid-column dataField="LastName"></dxi-data-grid-column>
-    <dxi-data-grid-column dataField="City"></dxi-data-grid-column>
-    <dxi-data-grid-column dataField="State"></dxi-data-grid-column>
     <dxi-data-grid-column
-      dataField="Position"
-      [width]="130"
+      dataField="state"
+      caption="State"
+    ></dxi-data-grid-column>
+    <dxi-data-grid-column
+      dataField="year2004"
+      caption="2004"
+    ></dxi-data-grid-column>
+    <dxi-data-grid-column
+      dataField="year2001"
+      caption="2001"
+    ></dxi-data-grid-column>
+    <dxi-data-grid-column
+      dataField="year1998"
+      caption="1998"
     ></dxi-data-grid-column>
   </dx-data-grid>
 
   <dx-chart
     #chart
-    [dataSource]="chartDataSource"
+    [dataSource]="stateProducts"
     title="Gross State Product within the Great Lakes Region"
   >
     <dxo-chart-common-series-settings
@@ -131,10 +144,9 @@
       hoverMode="allArgumentPoints"
       selectionMode="allArgumentPoints"
     >
-      <dxo-chart-label
-        [visible]="true"
-        [format]="chartLabelFormat"
-      ></dxo-chart-label>
+      <dxo-chart-label [visible]="true">
+        <dxo-chart-format type="fixedPoint" [precision]="0"></dxo-chart-format>
+      </dxo-chart-label>
     </dxo-chart-common-series-settings>
     <dxi-chart-series valueField="year2004" name="2004"></dxi-chart-series>
     <dxi-chart-series valueField="year2001" name="2001"></dxi-chart-series>

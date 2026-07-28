@@ -26,7 +26,7 @@ function addChartToPDF(pdfDoc, element, x, y, sourceW, sourceH) {
 
 function InitChart(id) {
   return $('#' + id).dxChart({
-    dataSource: dataSource,
+    dataSource: stateProducts,
     commonSeriesSettings: {
       argumentField: 'state',
       type: 'bar',
@@ -34,7 +34,7 @@ function InitChart(id) {
       selectionMode: 'allArgumentPoints',
       label: {
         visible: true,
-        format: CHART_LABEL_FORMAT
+        format: { type: 'fixedPoint', precision: 0 }
       }
     },
     series: [
@@ -79,7 +79,7 @@ function exportGridToPDF(pageSize, orientation, grid, chart) {
     jsPDFDocument: pdfDoc,
     component: grid,
     topLeft: { x: 10, y: 15 },
-    columnWidths: [colW, colW, colW, colW, colW]
+    columnWidths: [colW, colW, colW, colW]
   }).then(function () {
     var chartEl = chart.element()[0];
     return addChartToPDF(pdfDoc, chartEl, 50, 300, chartEl.scrollWidth, chartEl.scrollHeight);
@@ -127,6 +127,8 @@ function exportGridToExcel(fileName, imageCol, imageRow, grid, chart) {
 }
 
 function InitPdfPopup(gridInstance, chartInstance) {
+  var pdfFormData = { pageSize: 'A4', orientation: 'p' };
+
   $('#pdfPopup').dxPopup({
     title: 'Export to PDF',
     visible: false,
@@ -138,7 +140,27 @@ function InitPdfPopup(gridInstance, chartInstance) {
         formData: pdfFormData,
         labelLocation: 'top',
         colCount: 1,
-        items: PDF_FORM_ITEMS
+        items: [
+          {
+            dataField: 'pageSize',
+            label: { text: 'Page Format' },
+            editorType: 'dxSelectBox',
+            editorOptions: { items: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'Letter', 'Legal'] }
+          },
+          {
+            dataField: 'orientation',
+            label: { text: 'Orientation' },
+            editorType: 'dxSelectBox',
+            editorOptions: {
+              dataSource: [
+                { text: 'Portrait', value: 'p' },
+                { text: 'Landscape', value: 'l' }
+              ],
+              displayExpr: 'text',
+              valueExpr: 'value'
+            }
+          }
+        ]
       });
     },
     toolbarItems: [
@@ -173,6 +195,8 @@ function InitPdfPopup(gridInstance, chartInstance) {
 }
 
 function InitExcelPopup(gridInstance, chartInstance) {
+  var excelFormData = { fileName: 'DataGrid', imageCol: 1, imageRow: 1 };
+
   $('#excelPopup').dxPopup({
     title: 'Export to Excel',
     visible: false,
@@ -184,7 +208,33 @@ function InitExcelPopup(gridInstance, chartInstance) {
         formData: excelFormData,
         labelLocation: 'top',
         colCount: 1,
-        items: EXCEL_FORM_ITEMS
+        items: [
+          {
+            dataField: 'fileName',
+            label: { text: 'File Name' },
+            editorType: 'dxTextBox',
+            editorOptions: { placeholder: 'Enter file name' }
+          },
+          {
+            itemType: 'group',
+            caption: 'Chart Image Offset from DataGrid (cells)',
+            colCount: 2,
+            items: [
+              {
+                dataField: 'imageCol',
+                label: { text: 'Column Offset' },
+                editorType: 'dxNumberBox',
+                editorOptions: { min: 0, showSpinButtons: true }
+              },
+              {
+                dataField: 'imageRow',
+                label: { text: 'Row Offset' },
+                editorType: 'dxNumberBox',
+                editorOptions: { min: 0, showSpinButtons: true }
+              }
+            ]
+          }
+        ]
       });
     },
     toolbarItems: [

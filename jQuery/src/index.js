@@ -8,15 +8,14 @@ $(function () {
 
 function InitGrid(id) {
   return $('#' + id).dxDataGrid({
-    dataSource:  employees,
+    dataSource:  stateProducts,
     showBorders: true,
-    keyExpr:     'ID',
+    keyExpr:     'state',
     columns: [
-      'FirstName',
-      'LastName',
-      'City',
-      'State',
-      { dataField: 'Position', width: 130 }
+      { dataField: 'state', caption: 'State' },
+      { dataField: 'year2004', caption: '2004' },
+      { dataField: 'year2001', caption: '2001' },
+      { dataField: 'year1998', caption: '1998' }
     ]
   }).dxDataGrid('instance');
 }

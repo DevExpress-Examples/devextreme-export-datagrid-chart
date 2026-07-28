@@ -8,25 +8,14 @@ import DxChart, {
   DxTitle,
   DxLegend,
   DxExport as DxChartExport,
-  DxLabel,
+  DxLabel as DxChartLabel,
+  DxFormat,
 } from 'devextreme-vue/chart';
 import DxButton from 'devextreme-vue/button';
 import DxPopup, { DxToolbarItem } from 'devextreme-vue/popup';
-import DxForm, { DxSimpleItem, DxGroupItem } from 'devextreme-vue/form';
+import DxForm, { DxSimpleItem, DxGroupItem, DxLabel as DxFormLabel } from 'devextreme-vue/form';
 import {
-  employees,
-  chartDataSource,
-  CHART_LABEL_FORMAT,
-  PDF_PAGE_SIZE_LABEL,
-  PDF_PAGE_SIZE_EDITOR_OPTIONS,
-  PDF_ORIENTATION_LABEL,
-  PDF_ORIENTATION_EDITOR_OPTIONS,
-  EXCEL_FILE_NAME_LABEL,
-  EXCEL_FILE_NAME_EDITOR_OPTIONS,
-  EXCEL_IMAGE_COL_LABEL,
-  EXCEL_IMAGE_COL_EDITOR_OPTIONS,
-  EXCEL_IMAGE_ROW_LABEL,
-  EXCEL_IMAGE_ROW_EDITOR_OPTIONS,
+  stateProducts,
 } from '../data';
 import { useGridExport } from '../composables/useGridExport';
 
@@ -95,16 +84,25 @@ const {
       >
         <DxSimpleItem
           data-field="pageSize"
-          :label="PDF_PAGE_SIZE_LABEL"
           editor-type="dxSelectBox"
-          :editor-options="PDF_PAGE_SIZE_EDITOR_OPTIONS"
-        />
+          :editor-options="{ items: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'Letter', 'Legal'] }"
+        >
+          <DxFormLabel text="Page Format"/>
+        </DxSimpleItem>
         <DxSimpleItem
           data-field="orientation"
-          :label="PDF_ORIENTATION_LABEL"
           editor-type="dxSelectBox"
-          :editor-options="PDF_ORIENTATION_EDITOR_OPTIONS"
-        />
+          :editor-options="{
+            dataSource: [
+              { text: 'Portrait', value: 'p' },
+              { text: 'Landscape', value: 'l' }
+            ],
+            displayExpr: 'text',
+            valueExpr: 'value'
+          }"
+        >
+          <DxFormLabel text="Orientation"/>
+        </DxSimpleItem>
       </DxForm>
     </DxPopup>
 
@@ -135,50 +133,61 @@ const {
       >
         <DxSimpleItem
           data-field="fileName"
-          :label="EXCEL_FILE_NAME_LABEL"
           editor-type="dxTextBox"
-          :editor-options="EXCEL_FILE_NAME_EDITOR_OPTIONS"
-        />
+          :editor-options="{ placeholder: 'Enter file name' }"
+        >
+          <DxFormLabel text="File Name"/>
+        </DxSimpleItem>
         <DxGroupItem
           caption="Chart Image Offset from DataGrid (cells)"
           :col-count="2"
         >
           <DxSimpleItem
             data-field="imageCol"
-            :label="EXCEL_IMAGE_COL_LABEL"
             editor-type="dxNumberBox"
-            :editor-options="EXCEL_IMAGE_COL_EDITOR_OPTIONS"
-          />
+            :editor-options="{ min: 0, showSpinButtons: true }"
+          >
+            <DxFormLabel text="Column Offset"/>
+          </DxSimpleItem>
           <DxSimpleItem
             data-field="imageRow"
-            :label="EXCEL_IMAGE_ROW_LABEL"
             editor-type="dxNumberBox"
-            :editor-options="EXCEL_IMAGE_ROW_EDITOR_OPTIONS"
-          />
+            :editor-options="{ min: 0, showSpinButtons: true }"
+          >
+            <DxFormLabel text="Row Offset"/>
+          </DxSimpleItem>
         </DxGroupItem>
       </DxForm>
     </DxPopup>
 
     <DxDataGrid
       ref="gridRef"
-      :data-source="employees"
+      :data-source="stateProducts"
       :show-borders="true"
-      key-expr="ID"
+      key-expr="state"
       class="data-grid"
     >
-      <DxColumn data-field="FirstName"/>
-      <DxColumn data-field="LastName"/>
-      <DxColumn data-field="City"/>
-      <DxColumn data-field="State"/>
       <DxColumn
-        data-field="Position"
-        :width="130"
+        data-field="state"
+        caption="State"
+      />
+      <DxColumn
+        data-field="year2004"
+        caption="2004"
+      />
+      <DxColumn
+        data-field="year2001"
+        caption="2001"
+      />
+      <DxColumn
+        data-field="year1998"
+        caption="1998"
       />
     </DxDataGrid>
 
     <DxChart
       ref="chartRef"
-      :data-source="chartDataSource"
+      :data-source="stateProducts"
       class="chart"
       @point-click="handleChartPointClick"
     >
@@ -188,10 +197,12 @@ const {
         hover-mode="allArgumentPoints"
         selection-mode="allArgumentPoints"
       >
-        <DxLabel
-          :visible="true"
-          :format="CHART_LABEL_FORMAT"
-        />
+        <DxChartLabel :visible="true">
+          <DxFormat
+            type="fixedPoint"
+            :precision="0"
+          />
+        </DxChartLabel>
       </DxCommonSeriesSettings>
       <DxSeries
         value-field="year2004"

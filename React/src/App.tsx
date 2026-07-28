@@ -12,28 +12,39 @@ import Chart, {
   Title,
   Legend,
   Export as ChartExport,
-  Label,
+  Label as ChartLabel,
+  Format,
 } from 'devextreme-react/chart';
 import type { ChartRef } from 'devextreme-react/chart';
 import Button from 'devextreme-react/button';
 import Popup, { ToolbarItem } from 'devextreme-react/popup';
-import Form, { Item, GroupItem } from 'devextreme-react/form';
+import Form, { Item, GroupItem, Label as FormLabel } from 'devextreme-react/form';
 import {
-  employees,
-  chartDataSource,
-  PDF_PAGE_SIZE_LABEL,
-  PDF_PAGE_SIZE_EDITOR_OPTIONS,
-  PDF_ORIENTATION_LABEL,
-  PDF_ORIENTATION_EDITOR_OPTIONS,
-  EXCEL_FILE_NAME_LABEL,
-  EXCEL_FILE_NAME_EDITOR_OPTIONS,
-  EXCEL_IMAGE_COL_LABEL,
-  EXCEL_IMAGE_COL_EDITOR_OPTIONS,
-  EXCEL_IMAGE_ROW_LABEL,
-  EXCEL_IMAGE_ROW_EDITOR_OPTIONS,
-  CHART_LABEL_FORMAT,
+  stateProducts,
 } from './data';
 import useGridExport from './hooks/useGridExport';
+
+const pageSizeOptions = {
+  items: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'Letter', 'Legal'],
+};
+
+const orientationOptions = {
+  dataSource: [
+    { text: 'Portrait', value: 'p' },
+    { text: 'Landscape', value: 'l' },
+  ],
+  displayExpr: 'text',
+  valueExpr: 'value',
+};
+
+const fileNameOptions = {
+  placeholder: 'Enter file name',
+};
+
+const offsetOptions = {
+  min: 0,
+  showSpinButtons: true,
+};
 
 function App(): JSX.Element {
   const gridRef = useRef<DataGridRef>(null);
@@ -99,16 +110,18 @@ function App(): JSX.Element {
         <Form formData={pdfFormData.current} labelLocation="top" colCount={1}>
           <Item
             dataField="pageSize"
-            label={PDF_PAGE_SIZE_LABEL}
             editorType="dxSelectBox"
-            editorOptions={PDF_PAGE_SIZE_EDITOR_OPTIONS}
-          />
+            editorOptions={pageSizeOptions}
+          >
+            <FormLabel text="Page Format" />
+          </Item>
           <Item
             dataField="orientation"
-            label={PDF_ORIENTATION_LABEL}
             editorType="dxSelectBox"
-            editorOptions={PDF_ORIENTATION_EDITOR_OPTIONS}
-          />
+            editorOptions={orientationOptions}
+          >
+            <FormLabel text="Orientation" />
+          </Item>
         </Form>
       </Popup>
 
@@ -135,44 +148,46 @@ function App(): JSX.Element {
         <Form formData={excelFormData.current} labelLocation="top" colCount={1}>
           <Item
             dataField="fileName"
-            label={EXCEL_FILE_NAME_LABEL}
             editorType="dxTextBox"
-            editorOptions={EXCEL_FILE_NAME_EDITOR_OPTIONS}
-          />
+            editorOptions={fileNameOptions}
+          >
+            <FormLabel text="File Name" />
+          </Item>
           <GroupItem caption="Chart Image Offset from DataGrid (cells)" colCount={2}>
             <Item
               dataField="imageCol"
-              label={EXCEL_IMAGE_COL_LABEL}
               editorType="dxNumberBox"
-              editorOptions={EXCEL_IMAGE_COL_EDITOR_OPTIONS}
-            />
+              editorOptions={offsetOptions}
+            >
+              <FormLabel text="Column Offset" />
+            </Item>
             <Item
               dataField="imageRow"
-              label={EXCEL_IMAGE_ROW_LABEL}
               editorType="dxNumberBox"
-              editorOptions={EXCEL_IMAGE_ROW_EDITOR_OPTIONS}
-            />
+              editorOptions={offsetOptions}
+            >
+              <FormLabel text="Row Offset" />
+            </Item>
           </GroupItem>
         </Form>
       </Popup>
 
       <DataGrid
         ref={gridRef}
-        dataSource={employees}
+        dataSource={stateProducts}
         showBorders={true}
-        keyExpr="ID"
+        keyExpr="state"
         className="data-grid"
       >
-        <Column dataField="FirstName" />
-        <Column dataField="LastName" />
-        <Column dataField="City" />
-        <Column dataField="State" />
-        <Column dataField="Position" width={130} />
+        <Column dataField="state" caption="State" />
+        <Column dataField="year2004" caption="2004" />
+        <Column dataField="year2001" caption="2001" />
+        <Column dataField="year1998" caption="1998" />
       </DataGrid>
 
       <Chart
         ref={chartRef}
-        dataSource={chartDataSource}
+        dataSource={stateProducts}
         className="chart"
         onPointClick={handleChartPointClick}
       >
@@ -182,7 +197,9 @@ function App(): JSX.Element {
           hoverMode="allArgumentPoints"
           selectionMode="allArgumentPoints"
         >
-          <Label visible={true} format={CHART_LABEL_FORMAT} />
+          <ChartLabel visible={true}>
+            <Format type="fixedPoint" precision={0} />
+          </ChartLabel>
         </CommonSeriesSettings>
         <Series valueField="year2004" name="2004" />
         <Series valueField="year2001" name="2001" />

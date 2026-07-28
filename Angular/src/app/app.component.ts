@@ -5,19 +5,7 @@ import { DxChartModule, DxChartComponent } from 'devextreme-angular/ui/chart';
 import { DxPopupModule } from 'devextreme-angular/ui/popup';
 import { DxFormModule } from 'devextreme-angular/ui/form';
 import {
-  employees,
-  chartDataSource,
-  CHART_LABEL_FORMAT,
-  PDF_PAGE_SIZE_LABEL,
-  PDF_PAGE_SIZE_EDITOR_OPTIONS,
-  PDF_ORIENTATION_LABEL,
-  PDF_ORIENTATION_EDITOR_OPTIONS,
-  EXCEL_FILE_NAME_LABEL,
-  EXCEL_FILE_NAME_EDITOR_OPTIONS,
-  EXCEL_IMAGE_COL_LABEL,
-  EXCEL_IMAGE_COL_EDITOR_OPTIONS,
-  EXCEL_IMAGE_ROW_LABEL,
-  EXCEL_IMAGE_ROW_EDITOR_OPTIONS,
+  stateProducts,
 } from './data';
 import { exportGridToPdf, exportGridToExcel } from './grid-export';
 
@@ -44,8 +32,7 @@ export class AppComponent {
   @ViewChild('grid')  gridComponent!:  DxDataGridComponent;
   @ViewChild('chart') chartComponent!: DxChartComponent;
 
-  readonly employees        = employees;
-  readonly chartDataSource  = chartDataSource;
+  readonly stateProducts = stateProducts;
 
   pdfVisible   = false;
   excelVisible = false;
@@ -53,17 +40,18 @@ export class AppComponent {
   pdfFormData: PdfFormData     = { pageSize: 'A4', orientation: 'p' };
   excelFormData: ExcelFormData = { fileName: 'DataGrid', imageCol: 1, imageRow: 1 };
 
-  readonly chartLabelFormat = CHART_LABEL_FORMAT;
-  readonly pdfPageSizeLabel = PDF_PAGE_SIZE_LABEL;
-  readonly pdfPageSizeEditorOptions = PDF_PAGE_SIZE_EDITOR_OPTIONS;
-  readonly pdfOrientationLabel = PDF_ORIENTATION_LABEL;
-  readonly pdfOrientationEditorOptions = PDF_ORIENTATION_EDITOR_OPTIONS;
-  readonly excelFileNameLabel = EXCEL_FILE_NAME_LABEL;
-  readonly excelFileNameEditorOptions = EXCEL_FILE_NAME_EDITOR_OPTIONS;
-  readonly excelImageColLabel = EXCEL_IMAGE_COL_LABEL;
-  readonly excelImageColEditorOptions = EXCEL_IMAGE_COL_EDITOR_OPTIONS;
-  readonly excelImageRowLabel = EXCEL_IMAGE_ROW_LABEL;
-  readonly excelImageRowEditorOptions = EXCEL_IMAGE_ROW_EDITOR_OPTIONS;
+  readonly pdfPageSizeEditorOptions = { items: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'Letter', 'Legal'] };
+  readonly pdfOrientationEditorOptions = {
+    dataSource: [
+      { text: 'Portrait', value: 'p' },
+      { text: 'Landscape', value: 'l' },
+    ],
+    displayExpr: 'text',
+    valueExpr: 'value',
+  };
+  readonly excelFileNameEditorOptions = { placeholder: 'Enter file name' };
+  readonly excelImageColEditorOptions = { min: 0, showSpinButtons: true };
+  readonly excelImageRowEditorOptions = { min: 0, showSpinButtons: true };
 
   showPdfPopup():   void { this.pdfVisible   = true; }
   showExcelPopup(): void { this.excelVisible = true; }
