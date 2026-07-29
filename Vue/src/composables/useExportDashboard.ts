@@ -21,8 +21,8 @@ interface ExcelFormData {
 }
 
 interface UseExportDashboardOptions {
-  gridRef: Ref<{ instance: dxDataGrid } | undefined>;
-  chartRef: Ref<{ instance: dxChart } | undefined>;
+  gridRef: Ref<{ instance?: dxDataGrid } | undefined>;
+  chartRef: Ref<{ instance?: dxChart } | undefined>;
 }
 
 async function addChartToPdf(
