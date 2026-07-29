@@ -22,7 +22,7 @@ import Form, { Item, GroupItem, Label as FormLabel } from 'devextreme-react/form
 import {
   stateProducts,
 } from './data';
-import useGridExport from './hooks/useGridExport';
+import useExportDashboard from './hooks/useExportDashboard';
 
 const pageSizeOptions = {
   items: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'Letter', 'Legal'],
@@ -54,15 +54,13 @@ function App(): JSX.Element {
     excelVisible,
     pdfFormData,
     excelFormData,
-    showPdfPopup,
-    hidePdfPopup,
-    showExcelPopup,
-    hideExcelPopup,
+    togglePdfPopup,
+    toggleExcelPopup,
     pdfExportOptions,
     pdfCancelOptions,
     excelExportOptions,
     excelCancelOptions,
-  } = useGridExport({ gridRef, chartRef });
+  } = useExportDashboard({ gridRef, chartRef });
 
   const handleChartPointClick = useCallback((e: { target: { select: () => void } }) => {
     e.target.select();
@@ -76,21 +74,21 @@ function App(): JSX.Element {
           icon="exportpdf"
           type="default"
           stylingMode="contained"
-          onClick={showPdfPopup}
+          onClick={togglePdfPopup}
         />
         <Button
           text="Export to Excel"
           icon="xlsxfile"
           type="success"
           stylingMode="contained"
-          onClick={showExcelPopup}
+          onClick={toggleExcelPopup}
         />
       </div>
 
       <Popup
         title="Export to PDF"
         visible={pdfVisible}
-        onHiding={hidePdfPopup}
+        onHiding={togglePdfPopup}
         width={380}
         height="auto"
         showCloseButton={true}
@@ -128,7 +126,7 @@ function App(): JSX.Element {
       <Popup
         title="Export to Excel"
         visible={excelVisible}
-        onHiding={hideExcelPopup}
+        onHiding={toggleExcelPopup}
         width={380}
         height="auto"
         showCloseButton={true}

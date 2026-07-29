@@ -17,25 +17,23 @@ import DxForm, { DxSimpleItem, DxGroupItem, DxLabel as DxFormLabel } from 'devex
 import {
   stateProducts,
 } from '../data';
-import { useGridExport } from '../composables/useGridExport';
+import { useExportDashboard } from '../composables/useExportDashboard';
 
-const gridRef = ref<InstanceType<typeof DxDataGrid>>();
-const chartRef = ref<InstanceType<typeof DxChart>>();
+const gridRef = ref<DxDataGrid>();
+const chartRef = ref<DxChart>();
 const {
   pdfVisible,
   excelVisible,
   pdfFormData,
   excelFormData,
-  showPdfPopup,
-  hidePdfPopup,
-  showExcelPopup,
-  hideExcelPopup,
+  togglePdfPopup,
+  toggleExcelPopup,
   handleChartPointClick,
   pdfExportOptions,
   pdfCancelOptions,
   excelExportOptions,
   excelCancelOptions,
-} = useGridExport({ gridRef, chartRef });
+} = useExportDashboard({ gridRef, chartRef });
 </script>
 
 <template>
@@ -46,21 +44,21 @@ const {
         icon="exportpdf"
         type="default"
         styling-mode="contained"
-        @click="showPdfPopup"
+        @click="togglePdfPopup"
       />
       <DxButton
         text="Export to Excel"
         icon="xlsxfile"
         type="success"
         styling-mode="contained"
-        @click="showExcelPopup"
+        @click="toggleExcelPopup"
       />
     </div>
 
     <DxPopup
       title="Export to PDF"
       :visible="pdfVisible"
-      @hiding="hidePdfPopup"
+      @hiding="togglePdfPopup"
       :width="380"
       height="auto"
       :show-close-button="true"
@@ -109,7 +107,7 @@ const {
     <DxPopup
       title="Export to Excel"
       :visible="excelVisible"
-      @hiding="hideExcelPopup"
+      @hiding="toggleExcelPopup"
       :width="380"
       height="auto"
       :show-close-button="true"

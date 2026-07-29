@@ -1,13 +1,20 @@
-import { ref, reactive } from 'vue';
+import {
+  useRef,
+  useState,
+  useCallback,
+  useMemo,
+} from 'react';
+import type { MutableRefObject } from 'react';
 import { exportDataGrid as exportDataGridToPdf } from 'devextreme/pdf_exporter';
 import { exportDataGrid as exportDataGridToExcel } from 'devextreme/excel_exporter';
 import { jsPDF } from 'jspdf';
 import * as ExcelJS from 'exceljs';
 import { saveAs } from 'file-saver';
-import type { Ref } from 'vue';
 import * as htmlToImage from 'html-to-image';
 import type dxChart from 'devextreme/viz/chart';
 import type dxDataGrid from 'devextreme/ui/data_grid';
+import type { DataGridRef } from 'devextreme-react/data-grid';
+import type { ChartRef } from 'devextreme-react/chart';
 
 interface PdfFormData {
   pageSize: string;
@@ -20,9 +27,9 @@ interface ExcelFormData {
   imageRow: number;
 }
 
-interface UseGridExportOptions {
-  gridRef: Ref<{ instance: dxDataGrid } | undefined>;
-  chartRef: Ref<{ instance: dxChart } | undefined>;
+interface UseExportDashboardOptions {
+  gridRef: MutableRefObject<DataGridRef | null>;
+  chartRef: MutableRefObject<ChartRef | null>;
 }
 
 async function addChartToPdf(
@@ -119,99 +126,82 @@ async function exportGridToExcel(
   saveAs(new Blob([buffer], { type: 'application/octet-stream' }), `${fileName}.xlsx`);
 }
 
-export function useGridExport({ gridRef, chartRef }: UseGridExportOptions) {
-  const pdfVisible = ref(false);
-  const excelVisible = ref(false);
-  const pdfFormData = reactive<PdfFormData>({ pageSize: 'A4', orientation: 'p' });
-  const excelFormData = reactive<ExcelFormData>({ fileName: 'DataGrid', imageCol: 1, imageRow: 1 });
+function useExportDashboard({ gridRef, chartRef }: UseExportDashboardOptions) {
+  const [pdfVisible, setPdfVisible] = useState(false);
+  const [excelVisible, setExcelVisible] = useState(false);
+  const pdfFormData = useRef<PdfFormData>({ pageSize: 'A4', orientation: 'p' });
+  const excelFormData = useRef<ExcelFormData>({ fileName: 'DataGrid', imageCol: 1, imageRow: 1 });
 
-  const showPdfPopup = () => {
-    pdfVisible.value = true;
-  };
+  const togglePdfPopup = useCallback(() => {
+    setPdfVisible((prev) => !prev);
+  }, []);
 
-  const hidePdfPopup = () => {
-    pdfVisible.value = false;
-  };
+  const toggleExcelPopup = useCallback(() => {
+    setExcelVisible((prev) => !prev);
+  }, []);
 
-  const showExcelPopup = () => {
-    excelVisible.value = true;
-  };
-
-  const hideExcelPopup = () => {
-    excelVisible.value = false;
-  };
-
-  const handleExportPdf = async () => {
-    const grid = gridRef.value?.instance;
-    const chart = chartRef.value?.instance;
+  const handleExportPdf = useCallback(async () => {
+    const grid = gridRef.current?.instance();
+    const chart = chartRef.current?.instance();
 
     if (!grid || !chart) {
       return;
     }
 
-    hidePdfPopup();
-    await exportGridToPdf(pdfFormData.pageSize, pdfFormData.orientation, grid, chart);
-  };
+    const { pageSize, orientation } = pdfFormData.current;
+    togglePdfPopup();
+    await exportGridToPdf(pageSize, orientation, grid, chart);
+  }, [chartRef, gridRef, togglePdfPopup]);
 
-  const handleExportExcel = async () => {
-    const grid = gridRef.value?.instance;
-    const chart = chartRef.value?.instance;
+  const handleExportExcel = useCallback(async () => {
+    const grid = gridRef.current?.instance();
+    const chart = chartRef.current?.instance();
 
     if (!grid || !chart) {
       return;
     }
 
-    hideExcelPopup();
-    await exportGridToExcel(
-      excelFormData.fileName || 'DataGrid',
-      excelFormData.imageCol,
-      excelFormData.imageRow,
-      grid,
-      chart,
-    );
-  };
+    const { fileName, imageCol, imageRow } = excelFormData.current;
+    toggleExcelPopup();
+    await exportGridToExcel(fileName || 'DataGrid', imageCol, imageRow, grid, chart);
+  }, [chartRef, gridRef, toggleExcelPopup]);
 
-  const handleChartPointClick = (e: { target: { select: () => void } }) => {
-    e.target.select();
-  };
-
-  const pdfExportOptions = {
+  const pdfExportOptions = useMemo(() => ({
     text: 'Export',
     type: 'default',
     stylingMode: 'contained',
     onClick: handleExportPdf,
-  };
+  }), [handleExportPdf]);
 
-  const pdfCancelOptions = {
+  const pdfCancelOptions = useMemo(() => ({
     text: 'Cancel',
-    onClick: hidePdfPopup,
-  };
+    onClick: togglePdfPopup,
+  }), [togglePdfPopup]);
 
-  const excelExportOptions = {
+  const excelExportOptions = useMemo(() => ({
     text: 'Export',
     type: 'success',
     stylingMode: 'contained',
     onClick: handleExportExcel,
-  };
+  }), [handleExportExcel]);
 
-  const excelCancelOptions = {
+  const excelCancelOptions = useMemo(() => ({
     text: 'Cancel',
-    onClick: hideExcelPopup,
-  };
+    onClick: toggleExcelPopup,
+  }), [toggleExcelPopup]);
 
   return {
     pdfVisible,
     excelVisible,
     pdfFormData,
     excelFormData,
-    showPdfPopup,
-    hidePdfPopup,
-    showExcelPopup,
-    hideExcelPopup,
-    handleChartPointClick,
+    togglePdfPopup,
+    toggleExcelPopup,
     pdfExportOptions,
     pdfCancelOptions,
     excelExportOptions,
     excelCancelOptions,
   };
 }
+
+export default useExportDashboard;
