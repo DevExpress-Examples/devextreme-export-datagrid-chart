@@ -58,7 +58,7 @@ const {
     <DxPopup
       title="Export to PDF"
       :visible="pdfVisible"
-      @hiding="togglePdfPopup"
+      @hiding="() => togglePdfPopup(false)"
       :width="380"
       height="auto"
       :show-close-button="true"
@@ -107,7 +107,7 @@ const {
     <DxPopup
       title="Export to Excel"
       :visible="excelVisible"
-      @hiding="toggleExcelPopup"
+      @hiding="() => toggleExcelPopup(false)"
       :width="380"
       height="auto"
       :show-close-button="true"
