@@ -3,20 +3,6 @@ using System.Collections.Generic;
 namespace ASP_NET_Core.Models;
 
 public static class DemoData {
-    public static List<Employee> Employees { get; } =
-    [
-        new() { ID = 1, FirstName = "John", LastName = "Heart", Position = "CEO", State = "California", City = "Los Angeles" },
-        new() { ID = 2, FirstName = "Olivia", LastName = "Peyton", Position = "Sales Assistant", State = "California", City = "Los Angeles" },
-        new() { ID = 3, FirstName = "Robert", LastName = "Reagan", Position = "CMO", State = "Arkansas", City = "Bentonville" },
-        new() { ID = 4, FirstName = "Greta", LastName = "Sims", Position = "HR Manager", State = "Georgia", City = "Atlanta" },
-        new() { ID = 5, FirstName = "Brett", LastName = "Wade", Position = "IT Manager", State = "Idaho", City = "Boise" },
-        new() { ID = 6, FirstName = "Sandra", LastName = "Johnson", Position = "Controller", State = "Utah", City = "Beaver" },
-        new() { ID = 7, FirstName = "Kevin", LastName = "Carter", Position = "Shipping Manager", State = "California", City = "San Diego" },
-        new() { ID = 8, FirstName = "Cynthia", LastName = "Stanwick", Position = "HR Assistant", State = "Arkansas", City = "Little Rock" },
-        new() { ID = 9, FirstName = "Kent", LastName = "Samuelson", Position = "Ombudsman", State = "Missouri", City = "St. Louis" },
-        new() { ID = 10, FirstName = "Taylor", LastName = "Riley", Position = "Network Admin", State = "California", City = "San Jose" }
-    ];
-
     public static List<StateProductData> StateProducts { get; } =
     [
         new() { State = "Illinois", Year1998 = 423.721m, Year2001 = 476.851m, Year2004 = 528.904m },

@@ -9,8 +9,7 @@ namespace ASP_NET_Core.Controllers;
 public class HomeController: Controller {
     public IActionResult Index() {
         var model = new ExportDashboardViewModel {
-            Employees = DemoData.Employees,
-            ChartData = DemoData.StateProducts
+            StateProducts = DemoData.StateProducts
         };
 
         return View(model);

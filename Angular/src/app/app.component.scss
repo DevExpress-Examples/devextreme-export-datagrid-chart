@@ -1,4 +1,19 @@
-.default-style {
-  margin: 50px;
-  width: 90vw;
+.main {
+  padding: 20px;
+
+  .buttons-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .dx-data-grid {
+    width: 400px;
+    margin-bottom: 40px;
+  }
+
+  .dx-chart {
+    width: 600px;
+    height: 400px;
+  }
 }

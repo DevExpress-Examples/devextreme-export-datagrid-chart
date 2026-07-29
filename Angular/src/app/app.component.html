@@ -1,3 +1,160 @@
-<div class="default-style">
-  <dx-button [text]="buttonText" (onClick)="onClick($event)"></dx-button>
+<div class="main">
+  <div class="buttons-container">
+    <dx-button
+      text="Export to PDF"
+      icon="exportpdf"
+      type="default"
+      stylingMode="contained"
+      (onClick)="showPdfPopup()"
+    ></dx-button>
+    <dx-button
+      text="Export to Excel"
+      icon="xlsxfile"
+      type="success"
+      stylingMode="contained"
+      (onClick)="showExcelPopup()"
+    ></dx-button>
+  </div>
+
+  <!-- PDF Popup -->
+  <dx-popup
+    title="Export to PDF"
+    [(visible)]="pdfVisible"
+    [width]="380"
+    height="auto"
+    [showCloseButton]="true"
+  >
+    <dxi-popup-toolbar-item
+      widget="dxButton"
+      toolbar="bottom"
+      location="after"
+      [options]="pdfExportButtonOptions"
+    >
+    </dxi-popup-toolbar-item>
+    <dxi-popup-toolbar-item
+      widget="dxButton"
+      toolbar="bottom"
+      location="after"
+      [options]="pdfCancelButtonOptions"
+    >
+    </dxi-popup-toolbar-item>
+    <dx-form [formData]="pdfFormData" labelLocation="top" [colCount]="1">
+      <dxi-form-item
+        dataField="pageSize"
+        editorType="dxSelectBox"
+        [editorOptions]="pdfPageSizeEditorOptions"
+      >
+        <dxo-label text="Page Format"></dxo-label>
+      </dxi-form-item>
+      <dxi-form-item
+        dataField="orientation"
+        editorType="dxSelectBox"
+        [editorOptions]="pdfOrientationEditorOptions"
+      >
+        <dxo-label text="Orientation"></dxo-label>
+      </dxi-form-item>
+    </dx-form>
+  </dx-popup>
+
+  <!-- Excel Popup -->
+  <dx-popup
+    title="Export to Excel"
+    [(visible)]="excelVisible"
+    [width]="380"
+    height="auto"
+    [showCloseButton]="true"
+  >
+    <dxi-popup-toolbar-item
+      widget="dxButton"
+      toolbar="bottom"
+      location="after"
+      [options]="excelExportButtonOptions"
+    >
+    </dxi-popup-toolbar-item>
+    <dxi-popup-toolbar-item
+      widget="dxButton"
+      toolbar="bottom"
+      location="after"
+      [options]="excelCancelButtonOptions"
+    >
+    </dxi-popup-toolbar-item>
+    <dx-form [formData]="excelFormData" labelLocation="top" [colCount]="1">
+      <dxi-form-item
+        dataField="fileName"
+        editorType="dxTextBox"
+        [editorOptions]="excelFileNameEditorOptions"
+      >
+        <dxo-label text="File Name"></dxo-label>
+      </dxi-form-item>
+      <dxi-form-item
+        itemType="group"
+        caption="Chart Image Offset from DataGrid (cells)"
+        [colCount]="2"
+      >
+        <dxi-form-item
+          dataField="imageCol"
+          editorType="dxNumberBox"
+          [editorOptions]="excelImageColEditorOptions"
+        >
+          <dxo-label text="Column Offset"></dxo-label>
+        </dxi-form-item>
+        <dxi-form-item
+          dataField="imageRow"
+          editorType="dxNumberBox"
+          [editorOptions]="excelImageRowEditorOptions"
+        >
+          <dxo-label text="Row Offset"></dxo-label>
+        </dxi-form-item>
+      </dxi-form-item>
+    </dx-form>
+  </dx-popup>
+
+  <dx-data-grid
+    #grid
+    [dataSource]="stateProducts"
+    [showBorders]="true"
+    keyExpr="state"
+  >
+    <dxi-data-grid-column
+      dataField="state"
+      caption="State"
+    ></dxi-data-grid-column>
+    <dxi-data-grid-column
+      dataField="year2004"
+      caption="2004"
+    ></dxi-data-grid-column>
+    <dxi-data-grid-column
+      dataField="year2001"
+      caption="2001"
+    ></dxi-data-grid-column>
+    <dxi-data-grid-column
+      dataField="year1998"
+      caption="1998"
+    ></dxi-data-grid-column>
+  </dx-data-grid>
+
+  <dx-chart
+    #chart
+    [dataSource]="stateProducts"
+    title="Gross State Product within the Great Lakes Region"
+  >
+    <dxo-chart-common-series-settings
+      argumentField="state"
+      type="bar"
+      hoverMode="allArgumentPoints"
+      selectionMode="allArgumentPoints"
+    >
+      <dxo-chart-label [visible]="true">
+        <dxo-chart-format type="fixedPoint" [precision]="0"></dxo-chart-format>
+      </dxo-chart-label>
+    </dxo-chart-common-series-settings>
+    <dxi-chart-series valueField="year2004" name="2004"></dxi-chart-series>
+    <dxi-chart-series valueField="year2001" name="2001"></dxi-chart-series>
+    <dxi-chart-series valueField="year1998" name="1998"></dxi-chart-series>
+    <dxo-chart-legend
+      verticalAlignment="top"
+      horizontalAlignment="right"
+    ></dxo-chart-legend>
+    <dxo-chart-export [enabled]="true"></dxo-chart-export>
+  </dx-chart>
 </div>
