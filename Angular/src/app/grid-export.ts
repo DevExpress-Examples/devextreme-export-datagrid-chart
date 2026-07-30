@@ -1,7 +1,7 @@
 import { exportDataGrid as exportDataGridToPdf } from 'devextreme/pdf_exporter';
 import { exportDataGrid as exportDataGridToExcel } from 'devextreme/excel_exporter';
 import { jsPDF } from 'jspdf';
-import * as ExcelJS from 'exceljs';
+import * as ExcelJS from 'devextreme-exceljs-fork';
 import { saveAs } from 'file-saver';
 import * as htmlToImage from 'html-to-image';
 import type dxChart from 'devextreme/viz/chart';
