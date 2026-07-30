@@ -2,7 +2,7 @@ import { ref, reactive } from 'vue';
 import { exportDataGrid as exportDataGridToPdf } from 'devextreme/pdf_exporter';
 import { exportDataGrid as exportDataGridToExcel } from 'devextreme/excel_exporter';
 import { jsPDF } from 'jspdf';
-import * as ExcelJS from 'exceljs';
+import * as ExcelJS from 'devextreme-exceljs-fork';
 import { saveAs } from 'file-saver';
 import type { Ref } from 'vue';
 import * as htmlToImage from 'html-to-image';
@@ -125,12 +125,12 @@ export function useExportDashboard({ gridRef, chartRef }: UseExportDashboardOpti
   const pdfFormData = reactive<PdfFormData>({ pageSize: 'A4', orientation: 'p' });
   const excelFormData = reactive<ExcelFormData>({ fileName: 'DataGrid', imageCol: 1, imageRow: 1 });
 
-  const togglePdfPopup = () => {
-    pdfVisible.value = !pdfVisible.value;
+  const togglePdfPopup = (isVisible?: boolean | unknown) => {
+    pdfVisible.value = typeof isVisible === 'boolean' ? isVisible : !pdfVisible.value;
   };
 
-  const toggleExcelPopup = () => {
-    excelVisible.value = !excelVisible.value;
+  const toggleExcelPopup = (isVisible?: boolean | unknown) => {
+    excelVisible.value = typeof isVisible === 'boolean' ? isVisible : !excelVisible.value;
   };
 
   const handleExportPdf = async () => {
@@ -141,7 +141,7 @@ export function useExportDashboard({ gridRef, chartRef }: UseExportDashboardOpti
       return;
     }
 
-    togglePdfPopup();
+    togglePdfPopup(false);
     await exportGridToPdf(pdfFormData.pageSize, pdfFormData.orientation, grid, chart);
   };
 
@@ -153,7 +153,7 @@ export function useExportDashboard({ gridRef, chartRef }: UseExportDashboardOpti
       return;
     }
 
-    toggleExcelPopup();
+    toggleExcelPopup(false);
     await exportGridToExcel(
       excelFormData.fileName || 'DataGrid',
       excelFormData.imageCol,
@@ -176,7 +176,7 @@ export function useExportDashboard({ gridRef, chartRef }: UseExportDashboardOpti
 
   const pdfCancelOptions = {
     text: 'Cancel',
-    onClick: togglePdfPopup,
+    onClick: () => togglePdfPopup(false),
   };
 
   const excelExportOptions = {
@@ -188,7 +188,7 @@ export function useExportDashboard({ gridRef, chartRef }: UseExportDashboardOpti
 
   const excelCancelOptions = {
     text: 'Cancel',
-    onClick: toggleExcelPopup,
+    onClick: () => toggleExcelPopup(false),
   };
 
   return {
