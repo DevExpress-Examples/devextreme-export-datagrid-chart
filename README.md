@@ -6,7 +6,7 @@
 <!-- default badges end -->
 # DevExtreme DataGrid and Chart - Export to PDF and Excel
 
-This example demonstrates how to export a DataGrid and a related Chart together in PDF and Excel files.
+This example exports a DataGrid and a related Chart together to PDF and Excel files.
 
 ![Example image](images/export-datagrid-chart.png)
 
