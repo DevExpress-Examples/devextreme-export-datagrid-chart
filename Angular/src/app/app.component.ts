@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, ViewChild } from '@angular/core';
+import { Component, ViewChild, signal } from '@angular/core';
 import { DxButtonModule } from 'devextreme-angular/ui/button';
 import { DxDataGridModule, DxDataGridComponent } from 'devextreme-angular/ui/data-grid';
 import { DxChartModule, DxChartComponent } from 'devextreme-angular/ui/chart';
@@ -25,7 +25,6 @@ interface ExcelFormData {
   selector: 'app-root',
   imports: [DxButtonModule, DxDataGridModule, DxChartModule, DxPopupModule, DxFormModule],
   templateUrl: './app.component.html',
-  changeDetection: ChangeDetectionStrategy.Default,
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
@@ -34,8 +33,8 @@ export class AppComponent {
 
   readonly stateProducts = stateProducts;
 
-  pdfVisible   = false;
-  excelVisible = false;
+  readonly pdfVisible   = signal(false);
+  readonly excelVisible = signal(false);
 
   pdfFormData: PdfFormData     = { pageSize: 'A4', orientation: 'p' };
   excelFormData: ExcelFormData = { fileName: 'DataGrid', imageCol: 1, imageRow: 1 };
@@ -53,23 +52,23 @@ export class AppComponent {
   readonly excelImageColEditorOptions = { min: 0, showSpinButtons: true };
   readonly excelImageRowEditorOptions = { min: 0, showSpinButtons: true };
 
-  showPdfPopup():   void { this.pdfVisible   = true; }
-  showExcelPopup(): void { this.excelVisible = true; }
+  showPdfPopup():   void { this.pdfVisible.set(true); }
+  showExcelPopup(): void { this.excelVisible.set(true); }
 
   readonly pdfExportButtonOptions    = { text: 'Export', type: 'default',  stylingMode: 'contained', onClick: () => this.exportToPdf() };
-  readonly pdfCancelButtonOptions    = { text: 'Cancel', onClick: () => { this.pdfVisible = false; } };
+  readonly pdfCancelButtonOptions    = { text: 'Cancel', onClick: () => { this.pdfVisible.set(false); } };
   readonly excelExportButtonOptions  = { text: 'Export', type: 'success',  stylingMode: 'contained', onClick: () => this.exportToExcel() };
-  readonly excelCancelButtonOptions  = { text: 'Cancel', onClick: () => { this.excelVisible = false; } };
+  readonly excelCancelButtonOptions  = { text: 'Cancel', onClick: () => { this.excelVisible.set(false); } };
 
   async exportToPdf(): Promise<void> {
-    this.pdfVisible = false;
+    this.pdfVisible.set(false);
     const grid  = this.gridComponent.instance;
     const chart = this.chartComponent.instance;
     await exportGridToPdf(this.pdfFormData.pageSize, this.pdfFormData.orientation, grid, chart);
   }
 
   async exportToExcel(): Promise<void> {
-    this.excelVisible = false;
+    this.excelVisible.set(false);
     const grid  = this.gridComponent.instance;
     const chart = this.chartComponent.instance;
     await exportGridToExcel(
