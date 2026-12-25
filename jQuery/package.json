@@ -28,6 +28,6 @@
     "file-saver": "^2.0.5",
     "html-to-image": "^1.11.11",
     "jquery": "^3.7.1",
-    "jspdf": "^2.5.1"
+    "jspdf": "^4.2.1"
   }
 }
